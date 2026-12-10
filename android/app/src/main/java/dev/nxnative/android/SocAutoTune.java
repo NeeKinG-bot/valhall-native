@@ -4,12 +4,20 @@ import android.app.ActivityManager;
 import android.content.Context;
 import android.os.Build;
 
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipInputStream;
 
 /**
  * Automatic SoC / GPU detection and per-chip + per-game runtime optimization presets for Mali/Immortalis devices.
@@ -17,6 +25,11 @@ import java.util.Map;
  */
 public final class SocAutoTune {
     private SocAutoTune() {}
+
+    private static final String BOTW_TITLE_ID = "01007EF00011E000";
+    private static final String BUNDLED_MALISX2_ASSET = "drivers/malisx2-0.7.0-valhall-fix.zip";
+    private static final String BUNDLED_MALISX2_DIR = "MaliSX2_0.7.0_Valhall_Fix";
+    private static final String BUNDLED_MALISX2_VERSION_TAG = "0.7.0+valhall-v1";
 
     enum Tier {
         MALI_HIGH("Mali High-End", "Mali Gama Alta"),
@@ -173,6 +186,85 @@ public final class SocAutoTune {
         }
     }
 
+    /**
+     * MaliSX2 v0.7.0 supports Mali Valhall / 5th-Gen CSF (v10/v11/v12: G310/G510/G610/G710, G615/G715, G620/G720).
+     * Arch 13+ (G725/G925) and Arch 6 (G71/G72) are excluded so we never force an incompatible driver.
+     */
+    static boolean isMaliSx2CsfGpu(ChipInfo chip) {
+        if (chip == null || !chip.armGpu) return false;
+        String g = chip.gpuName.toUpperCase(Locale.ROOT);
+        if (g.contains("G925") || g.contains("G725") || g.contains("G71 ") || g.endsWith("G71")
+                || g.contains("G72 ") || g.endsWith("G72")) {
+            return false;
+        }
+        if (g.contains("G720") || g.contains("G620") || g.contains("G715") || g.contains("G615")
+                || g.contains("G710") || g.contains("G610") || g.contains("G510") || g.contains("G310")) {
+            return true;
+        }
+        String k = chip.socRaw.toUpperCase(Locale.ROOT);
+        return k.equals("MT6897") || k.equals("MT6899") || k.equals("MT6989") || k.equals("MT6896")
+                || k.equals("MT6895") || k.equals("MT6985") || k.equals("MT6983")
+                || k.equals("ZUMA") || k.equals("ZUMAPRO");
+    }
+
+    private static boolean shouldUseBundledMaliSx2(Context c, String titleId, ChipInfo chip) {
+        if (!BOTW_TITLE_ID.equals(titleId) || !isMaliSx2CsfGpu(chip)) return false;
+        // Respect any explicit per-game or global driver selection (including explicit "System").
+        return GpuDriver.choice(c, titleId) == null && GpuDriver.selected(c) == null;
+    }
+
+    static synchronized File ensureBundledMaliSx2(Context c) {
+        File root = GpuDriver.root(c);
+        File target = new File(root, BUNDLED_MALISX2_DIR);
+        File meta = new File(target, "meta.json");
+        File so = new File(target, "libvulkan_malisx2.so");
+        if (meta.isFile() && so.isFile() && so.length() > 0) {
+            try {
+                String txt = new String(Files.readAllBytes(meta.toPath()), StandardCharsets.UTF_8);
+                if (txt.contains(BUNDLED_MALISX2_VERSION_TAG)) return target;
+            } catch (IOException | SecurityException ignored) {
+            }
+        }
+        if (!root.isDirectory() && !root.mkdirs()) return null;
+        File tmp = new File(root, ".tmp-" + BUNDLED_MALISX2_DIR);
+        DriverZip.deleteTree(tmp);
+        if (!tmp.mkdirs()) return null;
+        try (InputStream raw = c.getAssets().open(BUNDLED_MALISX2_ASSET);
+             ZipInputStream zin = new ZipInputStream(raw)) {
+            byte[] buf = new byte[32768];
+            ZipEntry e;
+            while ((e = zin.getNextEntry()) != null) {
+                if (e.isDirectory()) continue;
+                String name = new File(e.getName().replace('\\', '/')).getName();
+                if (name.isEmpty() || name.startsWith(".")) continue;
+                File out = new File(tmp, name);
+                try (FileOutputStream fout = new FileOutputStream(out)) {
+                    int n;
+                    while ((n = zin.read(buf)) > 0) fout.write(buf, 0, n);
+                }
+                out.setReadable(true, false);
+                if (name.endsWith(".so")) out.setExecutable(true, false);
+            }
+            File tmpMeta = new File(tmp, "meta.json");
+            File tmpSo = new File(tmp, "libvulkan_malisx2.so");
+            if (!tmpMeta.isFile() || !tmpSo.isFile() || tmpSo.length() == 0) {
+                DriverZip.deleteTree(tmp);
+                return null;
+            }
+            tmp.setReadable(true, false);
+            tmp.setExecutable(true, false);
+            DriverZip.deleteTree(target);
+            if (!tmp.renameTo(target)) {
+                DriverZip.deleteTree(tmp);
+                return null;
+            }
+            return target;
+        } catch (IOException | SecurityException e) {
+            DriverZip.deleteTree(tmp);
+            return null;
+        }
+    }
+
     static Preset forGame(Context c, String titleId) {
         ChipInfo chip = detect(c);
         List<String> lines = new ArrayList<>();
@@ -204,9 +296,15 @@ public final class SocAutoTune {
         String id = titleId == null ? "" : titleId.trim().toUpperCase(Locale.ROOT);
         String summary;
         String tierLabel = chip.tier.label();
-        if ("01007EF00011E000".equals(id)) {
+        if (BOTW_TITLE_ID.equals(id)) {
             if (!Prefs.chosenFpsCap(c, id)) lines.add("DM_FPS_LIMIT=30");
-            summary = "BOTW (" + tierLabel + "): 30 fps · " + I18n.t("TBDR Load-DC + 4-way Memo + Background Compile", "TBDR Load-DC + Memo 4 vías + Compilación en segundo plano");
+            if (shouldUseBundledMaliSx2(c, id, chip)) {
+                summary = "BOTW (" + tierLabel + "): 30 fps · " + I18n.t(
+                        "MaliSX2 0.7.0 driver (Valhall Fix, credits ARMSX2/bmdhacks) + TBDR Load-DC + 4-way Memo",
+                        "Driver MaliSX2 0.7.0 (Valhall Fix, créditos ARMSX2/bmdhacks) + TBDR Load-DC + Memo 4 vías");
+            } else {
+                summary = "BOTW (" + tierLabel + "): 30 fps · " + I18n.t("TBDR Load-DC + 4-way Memo + Background Compile", "TBDR Load-DC + Memo 4 vías + Compilación en segundo plano");
+            }
         } else if ("0100F2C0115B6000".equals(id)) {
             if (!Prefs.chosenFpsCap(c, id)) lines.add("DM_FPS_LIMIT=30");
             summary = "TOTK (" + tierLabel + "): 30 fps · " + I18n.t("TBDR Load-DC + 4-way Memo + Background Compile", "TBDR Load-DC + Memo 4 vías + Compilación en segundo plano");
@@ -243,6 +341,15 @@ public final class SocAutoTune {
             return "[nxlaunch] auto-tune: skipped (" + p.chip.displayChip() + ", " + p.chip.tier.en + ")";
         }
         List<String> added = new ArrayList<>();
+        String id = titleId == null ? "" : titleId.trim().toUpperCase(Locale.ROOT);
+        if (shouldUseBundledMaliSx2(c, id, p.chip) && !hasKey(env, "DM_VK_DRIVER")) {
+            File drvDir = ensureBundledMaliSx2(c);
+            if (drvDir != null) {
+                String kv = "DM_VK_DRIVER=" + drvDir.getPath();
+                env.add(kv);
+                added.add(kv);
+            }
+        }
         for (String kv : p.envLines) {
             int eq = kv.indexOf('=');
             if (eq <= 0) continue;
@@ -254,6 +361,12 @@ public final class SocAutoTune {
         }
         return "[nxlaunch] auto-tune: " + p.chip.displayChip() + " [" + p.chip.tier.en + "] · "
                 + p.summary + " · applied=[" + String.join(", ", added) + "]";
+    }
+
+    static String activeBundledDriverLabel(Context c, String titleId) {
+        if (!Prefs.autoTune(c)) return null;
+        String id = titleId == null ? "" : titleId.trim().toUpperCase(Locale.ROOT);
+        return shouldUseBundledMaliSx2(c, id, detect(c)) ? "MaliSX2 0.7.0 (Valhall Fix)" : null;
     }
 
     static String toastText(Context c, String titleId) {

@@ -21,6 +21,7 @@ It builds on the Mali Vulkan optimization stack, TBDR tuning, and console-orient
   * Hardware errata guards for Mali-G615/G715 (`DM_VK_MALI_NO_AFBC`, `DM_VK_MALI_KEEP_RTVIEW`, Arm Erratum 3786926).
 * **SoC Auto-Optimization (`Auto-optimización por SoC`):**
   * Automatically detects the SoC/GPU tier (High-End, Mid-Range, Entry Mali) and applies per-chip and per-title defaults while always letting manual settings and `env.txt` win.
+  * For *The Legend of Zelda: Breath of the Wild* (`01007EF00011E000`) on compatible Mali Valhall/5th-Gen GPUs (G310–G720), Auto-Optimization temporarily bundles and activates **MaliSX2 0.7.0 (Valhall Fix)** by default (unless you pick another GPU driver in Settings or `env.txt`), with classic Mesa Valhall shader compiler + cross-subqueue barrier fixes to eliminate sky/cloud/fog flickering at 30 fps.
 * **Valhall Forge UI & Big Picture Console Mode:**
   * Deep Obsidian + Amber Gold + Glacial Ice dark/light themes (**Valhall Forge** & **Valhall Frost**) with automatic **English / Spanish** system localization.
 * **Experimental Tester Channel:**
@@ -42,5 +43,6 @@ It builds on the Mali Vulkan optimization stack, TBDR tuning, and console-orient
 Valhall Native is released under **GPL-3.0**.
 
 * **Valhall Native (Mali Fork):** Maintained by **NeeKinG**
+* **Bundled BOTW GPU Driver (Temporary Integration):** **MaliSX2 0.7.0 (Valhall Fix)** (`Copyright (c) 2026 ARMSX2 and bmdhacks`, **MIT License**, https://github.com/bmdhacks/malisx2) built with **Mesa** (`MIT`), patched for Valhall Native (classic Mesa Valhall compiler default + cross-subqueue barrier fix).
 * **Upstream Lineage:** Fork of **Peanuts Native** (`igawa6`, GPL-3.0) and **Banana Native** (`moceure`, GPL-3.0), based on **nxnative** (`seedds`, MIT). Frame generation components from **Eden** / `lsfg-vk` (`GPL-3.0-or-later`).
 * See [UPSTREAM_README.md](UPSTREAM_README.md), [android/NOTICE.md](android/NOTICE.md), and [dm/third_party/README.md](dm/third_party/README.md) for full upstream documentation and third-party licenses.

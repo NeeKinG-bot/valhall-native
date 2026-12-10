@@ -32,6 +32,7 @@ final class AboutData {
 
     /** In the app: name, what it does here, its license, its notice */
     static final String[][] THIRD_PARTY = {
+            {"MaliSX2 0.7.0 (Valhall Fix)", "Vulkan Mali driver by ARMSX2 & bmdhacks (+ Mesa), patched for BOTW", "MIT", "https://github.com/bmdhacks/malisx2"},
             {"Frame generation", "From Eden and lsfg-vk", "GPL-3.0-or-later", REPO + "/blob/main/android/NOTICE.md"},
             {"FidelityFX FSR 1", "The FSR upscaler", "MIT", REPO + "/blob/main/dm/third_party/README.md"},
             {"libadrenotools", "Loads a custom GPU driver", "BSD-2", REPO + "/blob/main/dm/third_party/README.md"},
