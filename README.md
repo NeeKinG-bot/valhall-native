@@ -31,6 +31,7 @@ It builds on the Mali Vulkan optimization stack, TBDR tuning, and console-orient
 ## Support & Community / Comunidad y Apoyo
 
 * **Repository & Releases:** https://github.com/NeeKinG-bot/valhall-native
+* **Telegram Community:** https://t.me/+8hu4DaOdrIw5NDJh
 * **Bug Reports & Logs:** https://github.com/NeeKinG-bot/valhall-native/issues
 * **Voluntary Support (100% Free Forever, Zero Paywalls):** https://ko-fi.com/neeking
 
