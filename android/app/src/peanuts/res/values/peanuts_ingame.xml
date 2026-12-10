@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The in-game menus' solid icons (drawable/pis_*.xml, design/peanuts-native/icons SOLID): a solid shell and a kernel in the accent.
+         dev.peanuts.ingame.Look applies one of the styles below to a copy of the theme and draws the icon with it -->
+    <attr name="pnSolidBase" format="color" />
+    <attr name="pnSolidAccent" format="color" />
+
+    <!-- Valhall Forge in-game solid icons: slate & glacial ice at rest, bright ice/amber when active -->
+    <style name="PeanutsSolidRest">
+        <item name="pnSolidBase">#FF94A3B8</item>
+        <item name="pnSolidAccent">#FF38BDF8</item>
+    </style>
+    <style name="PeanutsSolidSelected">
+        <item name="pnSolidBase">#FFF1F5F9</item>
+        <item name="pnSolidAccent">#FFF59E0B</item>
+    </style>
+    <style name="PeanutsSolidMenu">
+        <item name="pnSolidBase">#FFF1F5F9</item>
+        <item name="pnSolidAccent">#FF38BDF8</item>
+    </style>
+    <!-- The game page's Cheats row (upstream's strings.xml): the cheats are the quick menu's Cheats tab now (InGamePanel) -->
+    <string name="cheats_on">Cheat list in the quick menu (Cheats tab). Cheated values are stored when the game saves</string>
+</resources>

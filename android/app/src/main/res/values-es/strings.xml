@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="not_supported_yet">Aún no compatible</string>
+    <string name="render_res_title">Resolución</string>
+    <string name="render_upscale_title">Calidad de escalado</string>
+    <string name="render_gfx_title">Calidad gráfica</string>
+    <string name="render_res_height">%1$dp</string>
+    <string name="render_res_original">%1$dp (sobremesa original)</string>
+    <string name="render_heavy">%1$s (pesado)</string>
+    <string-array name="render_upscale">
+        <item>Nativo</item>
+        <item>Calidad</item>
+        <item>Equilibrado</item>
+        <item>Rendimiento</item>
+        <item>Rendimiento ultra</item>
+    </string-array>
+    <string-array name="render_gfx">
+        <item>Calidad</item>
+        <item>Rendimiento</item>
+    </string-array>
+    <string name="render_restart_note">Este cambio se aplicará al reiniciar el juego.</string>
+    <string name="cheats_title">Trucos</string>
+    <string name="cheats_caution">Los valores modificados se guardan al guardar la partida.</string>
+    <string name="cheats_on">Lista de trucos en el panel en juego (General). Los cambios se guardan con la partida</string>
+    <string name="cheats_off">Sin trucos</string>
+    <string name="cheats_files_title">Archivos de trucos</string>
+    <string name="cheats_files_note">El archivo incluido con el juego y archivos en formato Atmosphère importados para esta versión</string>
+    <string name="cheats_shipped">%1$s (incluido en la app)</string>
+    <string name="cheats_shipped_missing">Archivo propio del juego: vuelve a preparar para añadirlo al pack</string>
+    <string name="cheats_import_file">Importar archivo de trucos…</string>
+    <string name="cheats_export">Exportar trucos…</string>
+    <string name="cheats_import_zip">Importar paquete de trucos…</string>
+    <string name="cheats_remove">Quitar</string>
+    <string name="cheats_imported">Importado %1$s. Sus trucos aparecerán en el panel en juego desde el próximo inicio.</string>
+    <string name="cheats_refused">No importado: %1$s</string>
+    <string name="cheats_zip_done">Se importaron %1$d archivos de trucos y sus ajustes.</string>
+    <string name="cheats_exported">Trucos exportados.</string>
+</resources>
