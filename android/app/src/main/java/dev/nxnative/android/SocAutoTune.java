@@ -8,34 +8,51 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.lang.reflect.Method;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
-import java.util.LinkedHashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
 
 /**
- * Automatic SoC / GPU detection and per-chip + per-game runtime optimization presets for Mali/Immortalis devices.
- * Settings applied here act as smart defaults: explicit per-game UI choices, env.txt, and Extra environment always win.
+ * Per-SoC and per-game automatic optimization preset engine for Valhall Native.
+ * Detects Mali/Immortalis SoCs + RAM tier and injects validated environment defaults
+ * without ever overriding explicit user choices or env.txt overrides.
  */
 public final class SocAutoTune {
     private SocAutoTune() {}
 
-    private static final String BOTW_TITLE_ID = "01007EF00011E000";
+    static final String BOTW_TITLE_ID = "01007EF00011E000";
+    static final String TOTK_TITLE_ID = "0100F2C0115B6000";
+    static final String SMO_TITLE_ID = "0100000000010000";
     private static final String BUNDLED_MALISX2_ASSET = "drivers/malisx2-0.7.0-valhall-fix.zip";
     private static final String BUNDLED_MALISX2_DIR = "MaliSX2_0.7.0_Valhall_Fix";
-    private static final String BUNDLED_MALISX2_VERSION_TAG = "0.7.0+valhall-v1";
+    private static final String BUNDLED_MALISX2_VERSION_TAG = "Valhall Fix v2";
+
+    private static final Set<String> HEAVY_OOM_TITLES = new HashSet<>(Arrays.asList(
+            BOTW_TITLE_ID,
+            TOTK_TITLE_ID,
+            "01007300020FA000", // Bayonetta
+            "01007820196A6000", // Bayonetta 2
+            "01004A4010FEA000", // Bayonetta 3
+            "0100E95004038000", // Xenoblade Chronicles 2
+            "010074F013262000", // Xenoblade Chronicles 3
+            "0100FF500E34A000"  // Xenoblade Chronicles DE
+    ));
 
     enum Tier {
-        MALI_HIGH("Mali High-End", "Mali Gama Alta"),
-        MALI_MID("Mali Mid-Range", "Mali Gama Media"),
-        MALI_ENTRY("Mali Entry-Level", "Mali Gama Entrada"),
-        NON_MALI("Non-Mali GPU", "GPU no Mali");
+        MALI_HIGH("Mali High", "Mali Gama Alta"),
+        MALI_MID("Mali Mid", "Mali Gama Media"),
+        MALI_ENTRY("Mali Entry", "Mali Gama Entrada"),
+        NON_MALI("Non-Mali", "GPU no Mali");
 
         final String en, es;
         Tier(String en, String es) { this.en = en; this.es = es; }
@@ -43,31 +60,25 @@ public final class SocAutoTune {
     }
 
     static final class ChipInfo {
-        final String socRaw;
-        final String socName;
-        final String gpuName;
-        final boolean armGpu;
-        final int ramMb;
+        final String socRaw, gpuName;
         final Tier tier;
+        final int ramMb, availMb;
+        final boolean armGpu;
 
-        ChipInfo(String socRaw, String socName, String gpuName, boolean armGpu, int ramMb, Tier tier) {
+        ChipInfo(String socRaw, String gpuName, Tier tier, int ramMb, int availMb, boolean armGpu) {
             this.socRaw = socRaw;
-            this.socName = socName;
             this.gpuName = gpuName;
-            this.armGpu = armGpu;
-            this.ramMb = ramMb;
             this.tier = tier;
+            this.ramMb = ramMb;
+            this.availMb = availMb;
+            this.armGpu = armGpu;
         }
 
         String displayChip() {
-            StringBuilder sb = new StringBuilder();
-            sb.append(!socName.isEmpty() ? socName : (!socRaw.isEmpty() ? socRaw : Build.MODEL));
-            if (!gpuName.isEmpty()) sb.append(" · ").append(gpuName);
-            if (ramMb > 0) {
-                int gb = Math.max(1, Math.round(ramMb / 1024f));
-                sb.append(" (").append(gb).append(" GB)");
-            }
-            return sb.toString();
+            String soc = friendlySoc(socRaw);
+            String gpu = gpuName.isEmpty() ? "ARM Mali" : gpuName;
+            if (!soc.isEmpty()) return soc + " · " + gpu;
+            return gpu;
         }
     }
 
@@ -83,80 +94,75 @@ public final class SocAutoTune {
         }
     }
 
-    private static final Map<String, String> SOC_NAMES;
-    static {
-        Map<String, String> m = new LinkedHashMap<>();
-        m.put("MT6897", "Dimensity 8300");
-        m.put("MT6899", "Dimensity 8400");
-        m.put("MT6989", "Dimensity 9300");
-        m.put("MT6991", "Dimensity 9400");
-        m.put("MT6896", "Dimensity 8200");
-        m.put("MT6895", "Dimensity 8100");
-        m.put("MT6985", "Dimensity 9200");
-        m.put("MT6983", "Dimensity 9000");
-        m.put("MT6893", "Dimensity 1200");
-        m.put("MT6891", "Dimensity 1100");
-        m.put("MT6886", "Dimensity 7200");
-        m.put("MT6878", "Dimensity 7300");
-        m.put("MT6877", "Dimensity 900/1080");
-        m.put("MT6855", "Dimensity 930/7020");
-        m.put("MT6835", "Dimensity 6100+");
-        m.put("MT6833", "Dimensity 700");
-        m.put("MT6789", "Helio G99");
-        m.put("MT6785", "Helio G90T");
-        m.put("MT6781", "Helio G96");
-        m.put("S5E9945", "Exynos 2400");
-        m.put("S5E9935", "Exynos 2300");
-        m.put("S5E9925", "Exynos 2200");
-        m.put("S5E8845", "Exynos 1480");
-        m.put("S5E8835", "Exynos 1380");
-        m.put("S5E8825", "Exynos 1280");
-        m.put("GS201", "Google Tensor G2");
-        m.put("ZUMA", "Google Tensor G3");
-        m.put("ZUMAPRO", "Google Tensor G4");
-        SOC_NAMES = Collections.unmodifiableMap(m);
+    private static String prop(String k) {
+        try {
+            Class<?> sp = Class.forName("android.os.SystemProperties");
+            Method get = sp.getMethod("get", String.class, String.class);
+            String v = (String) get.invoke(null, k, "");
+            return v == null ? "" : v.trim();
+        } catch (Throwable t) {
+            return "";
+        }
+    }
+
+    private static String detectSocRaw() {
+        String[] keys = {"ro.soc.model", "ro.mediatek.platform", "ro.hardware.chipname", "ro.board.platform", "ro.hardware"};
+        for (String k : keys) {
+            String v = prop(k);
+            if (!v.isEmpty() && !"unknown".equalsIgnoreCase(v)) return v;
+        }
+        return Build.HARDWARE != null ? Build.HARDWARE : "";
+    }
+
+    private static String friendlySoc(String raw) {
+        if (raw == null) return "";
+        String u = raw.trim().toUpperCase(Locale.ROOT);
+        switch (u) {
+            case "MT6991": return "Dimensity 9400";
+            case "MT6989": return "Dimensity 9300";
+            case "MT6985": return "Dimensity 9200";
+            case "MT6983": return "Dimensity 9000";
+            case "MT6899": return "Dimensity 8400";
+            case "MT6897": return "Dimensity 8300";
+            case "MT6896": return "Dimensity 8200";
+            case "MT6895": return "Dimensity 8100/8000";
+            case "MT6893": case "MT6891": return "Dimensity 1200/1100";
+            case "MT6886": return "Dimensity 7200";
+            case "MT6878": return "Dimensity 7300";
+            case "MT6877": return "Dimensity 900/1080";
+            case "MT6789": return "Helio G99";
+            case "MT6785": return "Helio G90T/G95";
+            case "MT6781": return "Helio G96";
+            case "S5E8835": return "Exynos 1380";
+            case "S5E8825": return "Exynos 1280";
+            case "GS201": return "Tensor G2";
+            case "ZUMA": return "Tensor G3";
+            case "ZUMAPRO": return "Tensor G4";
+            default:
+                return raw.trim();
+        }
     }
 
     static ChipInfo detect(Context c) {
-        String raw = "";
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && Build.SOC_MODEL != null && !Build.SOC_MODEL.isEmpty()
-                && !"unknown".equalsIgnoreCase(Build.SOC_MODEL)) {
-            raw = Build.SOC_MODEL.trim();
-        } else if (Build.HARDWARE != null && !Build.HARDWARE.isEmpty() && !"unknown".equalsIgnoreCase(Build.HARDWARE)) {
-            raw = Build.HARDWARE.trim();
-        } else if (Build.BOARD != null) {
-            raw = Build.BOARD.trim();
-        }
-        String key = raw.toUpperCase(Locale.ROOT);
-        String socName = SOC_NAMES.getOrDefault(key, "");
-        if (socName.isEmpty() && Build.SOC_MANUFACTURER != null && !Build.SOC_MANUFACTURER.isEmpty()
-                && !"unknown".equalsIgnoreCase(Build.SOC_MANUFACTURER) && !raw.isEmpty()) {
-            socName = Build.SOC_MANUFACTURER.trim() + " " + raw;
-        }
-
         Map<String, String> facts = Prefs.facts(c, Recommend.SYSTEM);
         String gpuName = facts != null ? facts.getOrDefault("gpu.name", "").trim() : "";
+        if (gpuName.isEmpty()) {
+            String gl = GpuGl.name();
+            if (gl != null) gpuName = gl.trim();
+        }
         boolean armGpu = (facts != null && dev.peanuts.ui.MaliDriver.arm(facts))
-                || isKnownMaliSoc(key)
-                || gpuName.toLowerCase(Locale.ROOT).contains("mali")
-                || gpuName.toLowerCase(Locale.ROOT).contains("immortalis")
-                || gpuName.toLowerCase(Locale.ROOT).contains("panvk");
-
+                || gpuName.toUpperCase(Locale.ROOT).contains("MALI")
+                || gpuName.toUpperCase(Locale.ROOT).contains("IMMORTALIS");
+        String socRaw = detectSocRaw();
         int ramMb = totalRamMb(c);
-        Tier tier = classify(key, gpuName, armGpu);
-        return new ChipInfo(raw, socName, gpuName, armGpu, ramMb, tier);
+        int availMb = availRamMb(c);
+        Tier tier = armGpu ? classifyMali(socRaw.toUpperCase(Locale.ROOT), gpuName.toUpperCase(Locale.ROOT)) : Tier.NON_MALI;
+        return new ChipInfo(socRaw, gpuName, tier, ramMb, availMb, armGpu);
     }
 
-    private static boolean isKnownMaliSoc(String k) {
-        return k.startsWith("MT68") || k.startsWith("MT69") || k.startsWith("MT678")
-                || k.equals("S5E8835") || k.equals("S5E8825") || k.equals("GS201") || k.equals("ZUMA") || k.equals("ZUMAPRO");
-    }
-
-    private static Tier classify(String socKey, String gpuName, boolean armGpu) {
-        if (!armGpu) return Tier.NON_MALI;
-        String g = gpuName.toUpperCase(Locale.ROOT);
-        if (socKey.equals("MT6897") || socKey.equals("MT6899") || socKey.equals("MT6989") || socKey.equals("MT6991")
-                || socKey.equals("MT6896") || socKey.equals("MT6985") || socKey.equals("MT6983")
+    private static Tier classifyMali(String socKey, String g) {
+        if (socKey.equals("MT6991") || socKey.equals("MT6989") || socKey.equals("MT6985") || socKey.equals("MT6983")
+                || socKey.equals("MT6899") || socKey.equals("MT6897") || socKey.equals("MT6896")
                 || socKey.equals("ZUMA") || socKey.equals("ZUMAPRO")
                 || g.contains("IMMORTALIS") || g.contains("G720") || g.contains("G715") || g.contains("G710") || g.contains("G615")) {
             return Tier.MALI_HIGH;
@@ -186,6 +192,18 @@ public final class SocAutoTune {
         }
     }
 
+    private static int availRamMb(Context c) {
+        try {
+            ActivityManager am = (ActivityManager) c.getSystemService(Context.ACTIVITY_SERVICE);
+            if (am == null) return 0;
+            ActivityManager.MemoryInfo mi = new ActivityManager.MemoryInfo();
+            am.getMemoryInfo(mi);
+            return (int) (mi.availMem / (1024L * 1024L));
+        } catch (RuntimeException e) {
+            return 0;
+        }
+    }
+
     /**
      * MaliSX2 v0.7.0 supports Mali Valhall / 5th-Gen CSF (v10/v11/v12: G310/G510/G610/G710, G615/G715, G620/G720).
      * Arch 13+ (G725/G925) and Arch 6 (G71/G72) are excluded so we never force an incompatible driver.
@@ -208,7 +226,7 @@ public final class SocAutoTune {
     }
 
     private static boolean shouldUseBundledMaliSx2(Context c, String titleId, ChipInfo chip) {
-        if (!BOTW_TITLE_ID.equals(titleId) || !isMaliSx2CsfGpu(chip)) return false;
+        if ((!BOTW_TITLE_ID.equals(titleId) && !TOTK_TITLE_ID.equals(titleId) && !SMO_TITLE_ID.equals(titleId)) || !isMaliSx2CsfGpu(chip)) return false;
         // Respect any explicit per-game or global driver selection (including explicit "System").
         return GpuDriver.choice(c, titleId) == null && GpuDriver.selected(c) == null;
     }
@@ -272,56 +290,71 @@ public final class SocAutoTune {
             return new Preset(chip, I18n.t("No Mali-specific tweaks for this GPU", "Sin ajustes específicos de Mali para esta GPU"), lines);
         }
 
+        String id = titleId == null ? "" : titleId.trim().toUpperCase(Locale.ROOT);
         lines.add("DM_VK_TEX_MEMO_WAYS=4");
         lines.add("DM_VK_MALI_LOAD_DC=1");
+        lines.add("DM_VK_THERMAL_BG_C=72");
         if (chip.tier == Tier.MALI_HIGH) {
             lines.add("DM_VK_COMPILER_BG_CORES=1");
             lines.add("DM_VK_ADPF_CAP_PCT=50");
         } else if (chip.tier == Tier.MALI_MID) {
             lines.add("DM_VK_COMPILER_BG_CORES=1");
             lines.add("DM_VK_ADPF_CAP_PCT=60");
-            if (chip.ramMb > 0 && chip.ramMb <= 6500) {
-                lines.add("DM_MEM_FILEBACK=1");
-                lines.add("DM_MEM_FILEBACK_KINDS=shader,texture");
-            }
         } else {
             lines.add("DM_VK_COMPILER_BG_CORES=2");
             lines.add("DM_VK_ADPF_CAP_PCT=70");
-            if (chip.ramMb > 0 && chip.ramMb <= 6500) {
-                lines.add("DM_MEM_FILEBACK=1");
-                lines.add("DM_MEM_FILEBACK_KINDS=shader,texture");
-            }
         }
 
-        String id = titleId == null ? "" : titleId.trim().toUpperCase(Locale.ROOT);
+        // Anti-OOM guard for 6-8 GB Mali devices on heavy titles or low free RAM
+        boolean oomGuard = (chip.ramMb > 0 && chip.ramMb <= 6500)
+                || (chip.ramMb > 0 && chip.ramMb <= 8500 && HEAVY_OOM_TITLES.contains(id))
+                || (chip.availMb > 0 && chip.availMb < 2200);
+        if (oomGuard) {
+            lines.add("DM_MEM_FILEBACK=1");
+            lines.add("DM_MEM_FILEBACK_KINDS=shader,texture");
+        }
+
         String summary;
         String tierLabel = chip.tier.label();
         if (BOTW_TITLE_ID.equals(id)) {
             if (!Prefs.chosenFpsCap(c, id)) lines.add("DM_FPS_LIMIT=30");
             if (shouldUseBundledMaliSx2(c, id, chip)) {
                 summary = "BOTW (" + tierLabel + "): 30 fps · " + I18n.t(
-                        "MaliSX2 0.7.0 driver (Valhall Fix, credits ARMSX2/bmdhacks) + TBDR Load-DC + 4-way Memo",
-                        "Driver MaliSX2 0.7.0 (Valhall Fix, créditos ARMSX2/bmdhacks) + TBDR Load-DC + Memo 4 vías");
+                        "MaliSX2 0.7.0 driver (Valhall Fix, credits ARMSX2/bmdhacks) + TBDR Load-DC + Anti-OOM",
+                        "Driver MaliSX2 0.7.0 (Valhall Fix, créditos ARMSX2/bmdhacks) + TBDR Load-DC + Anti-OOM");
             } else {
-                summary = "BOTW (" + tierLabel + "): 30 fps · " + I18n.t("TBDR Load-DC + 4-way Memo + Background Compile", "TBDR Load-DC + Memo 4 vías + Compilación en segundo plano");
+                summary = "BOTW (" + tierLabel + "): 30 fps · " + I18n.t("TBDR Load-DC + 4-way Memo + Thermal/OOM Guard", "TBDR Load-DC + Memo 4 vías + Protección Térmica/RAM");
             }
-        } else if ("0100F2C0115B6000".equals(id)) {
+        } else if (TOTK_TITLE_ID.equals(id)) {
             if (!Prefs.chosenFpsCap(c, id)) lines.add("DM_FPS_LIMIT=30");
-            summary = "TOTK (" + tierLabel + "): 30 fps · " + I18n.t("TBDR Load-DC + 4-way Memo + Background Compile", "TBDR Load-DC + Memo 4 vías + Compilación en segundo plano");
+            if (shouldUseBundledMaliSx2(c, id, chip)) {
+                summary = "TOTK (" + tierLabel + "): 30 fps · " + I18n.t(
+                        "MaliSX2 0.7.0 driver (Valhall Fix, credits ARMSX2/bmdhacks) + TBDR + Anti-OOM",
+                        "Driver MaliSX2 0.7.0 (Valhall Fix, créditos ARMSX2/bmdhacks) + TBDR + Anti-OOM");
+            } else {
+                summary = "TOTK (" + tierLabel + "): 30 fps · " + I18n.t("TBDR Load-DC + 4-way Memo + Anti-OOM", "TBDR Load-DC + Memo 4 vías + Anti-OOM");
+            }
         } else if ("0100F9F00C696000".equals(id)) {
-            lines.add("DM_AUDREN_WAIT=0");
             lines.add("PN_AUDIO_FOLLOW=0");
             if (!Prefs.chosenFpsCap(c, id)) lines.add("DM_FPS_LIMIT=30");
-            summary = "CTR Nitro-Fueled (" + tierLabel + "): 30 fps · " + I18n.t("Smooth Audio (DM_AUDREN_WAIT=0 + PN_AUDIO_FOLLOW=0)", "Audio sin cortes (DM_AUDREN_WAIT=0 + PN_AUDIO_FOLLOW=0)");
+            summary = "CTR Nitro-Fueled (" + tierLabel + "): 30 fps · " + I18n.t("Audio Clock Fix (PN_AUDIO_FOLLOW=0)", "Audio estable (PN_AUDIO_FOLLOW=0)");
         } else if ("01007300020FA000".equals(id) || "01007820196A6000".equals(id) || "01004A4010FEA000".equals(id)) {
             lines.add("DM_VK_ASTC_UNORM8=1");
-            summary = "Bayonetta (" + tierLabel + "): " + I18n.t("ASTC UNORM8 + Async Compile + TBDR", "ASTC UNORM8 + Compilación asíncrona + TBDR");
-        } else if ("0100000000010000".equals(id)) {
-            summary = "Super Mario Odyssey (" + tierLabel + "): " + I18n.t("4-way Memo + TBDR Load-DC + Background Compile", "Memo 4 vías + TBDR Load-DC + Compilación en segundo plano");
+            summary = "Bayonetta (" + tierLabel + "): " + I18n.t("ASTC UNORM8 + TBDR + Anti-OOM", "ASTC UNORM8 + TBDR + Anti-OOM");
+        } else if (SMO_TITLE_ID.equals(id)) {
+            if (shouldUseBundledMaliSx2(c, id, chip)) {
+                summary = "Super Mario Odyssey (" + tierLabel + "): " + I18n.t(
+                        "MaliSX2 0.7.0 driver (Valhall Fix, credits ARMSX2/bmdhacks) + 4-way Memo + TBDR Load-DC + Thermal Guard",
+                        "Driver MaliSX2 0.7.0 (Valhall Fix, créditos ARMSX2/bmdhacks) + Memo 4 vías + TBDR Load-DC + Control Térmico");
+            } else {
+                summary = "Super Mario Odyssey (" + tierLabel + "): " + I18n.t("4-way Memo + TBDR Load-DC + Thermal Guard", "Memo 4 vías + TBDR Load-DC + Control Térmico");
+            }
         } else if ("0100152000022000".equals(id)) {
-            summary = "Mario Kart 8 Deluxe (" + tierLabel + "): " + I18n.t("4-way Memo + TBDR Load-DC + Background Compile", "Memo 4 vías + TBDR Load-DC + Compilación en segundo plano");
+            summary = "Mario Kart 8 Deluxe (" + tierLabel + "): " + I18n.t("4-way Memo + TBDR Load-DC + Thermal Guard", "Memo 4 vías + TBDR Load-DC + Control Térmico");
         } else {
-            summary = I18n.t("Auto profile", "Perfil automático") + " (" + tierLabel + "): " + I18n.t("TBDR Load-DC + 4-way Memo + Background Compile", "TBDR Load-DC + Memo 4 vías + Compilación en segundo plano");
+            summary = I18n.t("Auto profile", "Perfil automático") + " (" + tierLabel + "): " + I18n.t(
+                    "TBDR Load-DC + 4-way Memo + Thermal Guard" + (oomGuard ? " + Anti-OOM" : ""),
+                    "TBDR Load-DC + Memo 4 vías + Control Térmico" + (oomGuard ? " + Anti-OOM" : ""));
         }
         return new Preset(chip, summary, Collections.unmodifiableList(lines));
     }
@@ -350,6 +383,16 @@ public final class SocAutoTune {
                 added.add(kv);
             }
         }
+        // Priority: User env/GUI > Remote mali_profiles.json > Built-in SocAutoTune
+        for (String kv : MaliProfiles.envFor(c, id, p.chip)) {
+            int eq = kv.indexOf('=');
+            if (eq <= 0) continue;
+            String k = kv.substring(0, eq).trim();
+            if (!hasKey(env, k)) {
+                env.add(kv);
+                added.add(kv + " [remote]");
+            }
+        }
         for (String kv : p.envLines) {
             int eq = kv.indexOf('=');
             if (eq <= 0) continue;
@@ -359,7 +402,7 @@ public final class SocAutoTune {
                 added.add(kv);
             }
         }
-        return "[nxlaunch] auto-tune: " + p.chip.displayChip() + " [" + p.chip.tier.en + "] · "
+        return "[nxlaunch] auto-tune: " + p.chip.displayChip() + " [" + p.chip.tier.en + ", RAM " + p.chip.availMb + "/" + p.chip.ramMb + " MB] · "
                 + p.summary + " · applied=[" + String.join(", ", added) + "]";
     }
 
@@ -376,12 +419,6 @@ public final class SocAutoTune {
         return I18n.t("Optimal profile applied (", "Perfil óptimo aplicado (") + p.chip.displayChip() + "): " + p.summary;
     }
 
-    static String settingsSummary(Context c) {
-        ChipInfo chip = detect(c);
-        if (!Prefs.autoTune(c)) return I18n.t("Off · using manual settings (", "Desactivado · usa ajustes manuales (") + chip.displayChip() + ")";
-        return I18n.t("Active · ", "Activo · ") + chip.displayChip() + " (" + chip.tier.label() + ")";
-    }
-
     static String cardTitle() {
         return I18n.t("Detected Auto-Profile", "Perfil automático detectado");
     }
@@ -395,11 +432,34 @@ public final class SocAutoTune {
                 + I18n.t("Your manual settings and env.txt always take priority.", "Tus ajustes manuales y env.txt siempre tienen prioridad.");
     }
 
+    public static String gameSummary(Context c, String titleId) {
+        if (!Prefs.autoTune(c)) return null;
+        Preset p = forGame(c, titleId);
+        if (p.envLines.isEmpty()) return null;
+        return p.chip.displayChip() + "\n" + p.summary;
+    }
+
+    static String settingsSummary(Context c) {
+        ChipInfo chip = detect(c);
+        if (!Prefs.autoTune(c)) return I18n.t("Off · using manual settings (", "Desactivado · usa ajustes manuales (") + chip.displayChip() + ")";
+        if (chip.tier == Tier.NON_MALI) return I18n.t("Standby · ", "En espera · ") + chip.displayChip();
+        return I18n.t("Active · ", "Activo · ") + chip.displayChip() + " [" + chip.tier.label() + "]";
+    }
+
+    /** Short GPU badge for Home UI (null if not Mali or detection has not completed yet). */
     public static String chipBadge(Context c) {
         if (!Prefs.autoTune(c)) return null;
         ChipInfo chip = detect(c);
         if (chip.tier == Tier.NON_MALI) return null;
-        String name = !chip.socName.isEmpty() ? chip.socName : (!chip.socRaw.isEmpty() ? chip.socRaw : chip.gpuName);
-        return name.isEmpty() ? chip.tier.label() : name + " · Auto-Opt";
+        String g = chip.gpuName;
+        if (g.isEmpty()) return "Mali";
+        return g.length() > 24 ? g.substring(0, 24) : g;
+    }
+
+    /** Detailed device capability text for Settings or Readiness summary. */
+    public static String chipDetails(Context c) {
+        ChipInfo chip = detect(c);
+        String ram = chip.ramMb > 0 ? chip.availMb + " / " + chip.ramMb + " MB" : "?";
+        return chip.displayChip() + " · " + chip.tier.label() + " · RAM " + ram;
     }
 }

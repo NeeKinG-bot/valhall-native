@@ -339,14 +339,16 @@ public final class StartCover extends FrameLayout implements Choreographer.Frame
         if (card != null) return;
         card = PUi.card(a);
         card.setGravity(Gravity.CENTER_HORIZONTAL);
-        TextView t = PUi.text(a, afterFirstFrame ? "The game stopped" : "The game stopped while starting", 18, R.color.bn_text, 700);
+        TextView t = PUi.text(a, afterFirstFrame ? dev.nxnative.android.I18n.t("The game stopped", "El juego se detuvo")
+                : dev.nxnative.android.I18n.t("The game stopped while starting", "El juego se detuvo al iniciar"), 18, R.color.bn_text, 700);
         t.setGravity(Gravity.CENTER);
         card.addView(t, PUi.wrap());
-        TextView l = PUi.small(a, "Share log sends what happened, so it can be looked into.");
+        TextView l = PUi.small(a, dev.nxnative.android.I18n.t("Share log sends what happened, so it can be looked into.",
+                "Compartir log guarda o envía lo ocurrido para poder revisarlo."));
         l.setGravity(Gravity.CENTER);
         PUi.add(card, l, 6, PUi.wrap());
-        View share = PUi.button(a, "Share log", PUi.Kind.PRIMARY, Feel.button(v -> share(a)));
-        View shut = PUi.button(a, "Close", PUi.Kind.TONAL, Feel.button(v -> { if (close != null) close.run(); }));
+        View share = PUi.button(a, dev.nxnative.android.I18n.t("Share log", "Compartir log"), PUi.Kind.PRIMARY, Feel.button(v -> share(a)));
+        View shut = PUi.button(a, dev.nxnative.android.I18n.t("Close", "Cerrar"), PUi.Kind.TONAL, Feel.button(v -> { if (close != null) close.run(); }));
         focusLook(share);
         focusLook(shut);
         LinearLayout row = PUi.pair(a, share, shut);

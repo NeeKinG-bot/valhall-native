@@ -56,7 +56,7 @@ public final class ExperimentalChannel {
 
     public static void dialog(Activity a, Runnable onChange) {
         if (enabled(a)) {
-            new PadFocus.Builder(a)
+            new dev.peanuts.ui.Sheet(a)
                     .setTitle(I18n.t("Experimental channel active", "Canal experimental activo"))
                     .setMessage(I18n.t(
                             "Your device will receive experimental builds (-exp) published to test targeted fixes.\n\nYou can switch back to stable releases here anytime.",
@@ -81,7 +81,7 @@ public final class ExperimentalChannel {
         input.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
         box.addView(input);
 
-        new PadFocus.Builder(a)
+        new dev.peanuts.ui.Sheet(a)
                 .setTitle(I18n.t("Experimental channel", "Canal experimental"))
                 .setMessage(I18n.t(
                         "Enter your tester code to access experimental builds with targeted fixes ahead of general release.",

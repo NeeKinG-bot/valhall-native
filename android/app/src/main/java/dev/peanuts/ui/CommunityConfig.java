@@ -17,7 +17,16 @@ final class CommunityConfig {
     static final String REPO_URL = "https://github.com/NeeKinG-bot/valhall-native";
     static final String RELEASES_URL = "https://github.com/NeeKinG-bot/valhall-native/releases";
     static final String ISSUES_URL = "https://github.com/NeeKinG-bot/valhall-native/issues";
+    static final String TELEGRAM_URL = "https://t.me/+8hu4DaOdrIw5NDJh";
     static final String SUPPORT_URL = "https://ko-fi.com/neeking";
+
+    static void openTelegram(Activity a) {
+        try {
+            a.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(TELEGRAM_URL)));
+        } catch (RuntimeException e) {
+            Toast.makeText(a, TELEGRAM_URL, Toast.LENGTH_LONG).show();
+        }
+    }
 
     static void openSupport(Activity a) {
         if (!SUPPORT_URL.isEmpty()) {

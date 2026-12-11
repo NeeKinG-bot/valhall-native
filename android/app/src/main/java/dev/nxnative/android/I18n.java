@@ -328,6 +328,81 @@ public final class I18n {
         m.put("Building, playing, updating and what to try when something fails (opens the browser)",
                 "Compilación, juego, actualizaciones y qué probar si algo falla (abre el navegador)");
 
+        // Home, Builds, GamePage, Drivers (Valhall 2.0.0 Spanish polish)
+        m.put("Building", "Preparando");
+        m.put("in progress", "en progreso");
+        m.put("Open Builds", "Ver compilaciones");
+        m.put("Builds", "Compilaciones");
+        m.put("Now", "Ahora");
+        m.put("History", "Historial");
+        m.put("Prepare all", "Preparar todo");
+        m.put("TODAY", "HOY");
+        m.put("YESTERDAY", "AYER");
+        m.put("Build stopped", "Compilación detenida");
+        m.put("File gone", "Archivo no encontrado");
+        m.put("Wrong version", "Versión incompatible");
+        m.put("Open", "Abrir");
+        m.put("Details", "Detalles");
+        m.put("Stop", "Detener");
+        m.put("Stop build", "Detener");
+        m.put("Screens off", "Apagar pantallas");
+        m.put("Remove from queue", "Quitar de la cola");
+        m.put("Shader update", "Actualización de shaders");
+        m.put("Shader update available", "Actualización de shaders disponible");
+        m.put("Later", "Más tarde");
+        m.put("Optional", "Opcional");
+        m.put("Built", "Preparado");
+        m.put("Add cheats or mods from this device", "Añade trucos o mods desde este dispositivo");
+        m.put("Back up, restore and import", "Respaldar, restaurar e importar");
+        m.put("Off for this game", "Desactivado en este juego");
+        m.put("Pack, folders and shortcut", "Pack, carpetas y acceso directo");
+        m.put("Share log, title ID and folders", "Compartir log, Title ID y carpetas");
+        m.put("Play together on this Wi-Fi", "Juega en red local por Wi-Fi");
+        m.put("For testing and troubleshooting. Each switch starts at Auto.",
+                "Para pruebas y diagnóstico. Todos los parámetros empiezan en Auto.");
+        m.put("Your play time, the newest log for a bug report, and the game's details.",
+                "Tu tiempo de juego, el registro más reciente y los detalles del juego.");
+        m.put("The game's files, its pack, its folders and its shortcut.",
+                "Archivos del juego, su pack, carpetas y acceso directo.");
+        m.put("Makes the game from your files: the base, its update and DLC, where it goes and how long it takes.",
+                "Prepara el juego desde tus archivos: base, update y DLC, ruta y progreso.");
+        m.put("The second screen's page made for this game, and what that screen shows while it runs.",
+                "Página de la pantalla secundaria para este juego y qué muestra al ejecutarse.");
+        m.put("Your amiibo and every one this game uses: what each does here, the game's data on it, and Import.",
+                "Tus amiibos y los compatibles con este juego: uso, datos guardados e importación.");
+        m.put("Rumble, buttons and motion for this game. What is not set here follows Settings.",
+                "Vibración, botones y giroscopio para este juego. Lo no ajustado sigue los ajustes globales.");
+        m.put("The game's own switches and its language. Most apply from the next start.",
+                "Opciones internas e idioma del juego. La mayoría aplican en el próximo inicio.");
+        m.put("Where the game runs best on your device, and every switch that changes its graphics.",
+                "Perfil de rendimiento en tu dispositivo y parámetros gráficos.");
+        m.put("GPU driver", "Controlador GPU");
+        m.put("ON THIS PHONE", "EN ESTE DISPOSITIVO");
+        m.put("On this phone", "En este dispositivo");
+        m.put("ADD A DRIVER", "AÑADIR CONTROLADOR");
+        m.put("Add a driver", "Añadir controlador");
+        m.put("Remove", "Quitar");
+        m.put("Remove driver", "Quitar controlador");
+        m.put("Default (System)", "Predeterminado (Sistema)");
+        m.put("System", "Sistema");
+        m.put("The phone's own driver.", "Controlador integrado del dispositivo.");
+        m.put("Follow the recommendation for this game or the app default.",
+                "Usa la recomendación para este juego o el valor global.");
+        m.put("System is the phone's own driver. A custom one can make a game run faster or look right, and another game worse. Your choice applies to games using the app default.",
+                "Sistema es el controlador integrado del dispositivo. Uno personalizado puede mejorar el rendimiento o corregir gráficos en algunos juegos. Esta opción aplica a juegos que usen el ajuste predeterminado.");
+        m.put("System is the phone's own driver. A custom one can make a game run faster or look right, and another game worse. Your choice applies to this game on its next start.",
+                "Sistema es el controlador integrado del dispositivo. Uno personalizado puede mejorar el rendimiento o corregir gráficos en algunos juegos. Aplica al próximo inicio.");
+        m.put("A new build starts only while the phone charges",
+                "Las nuevas compilaciones solo inician mientras el dispositivo carga");
+        m.put("Only while charging", "Solo mientras carga");
+        m.put("Overlay", "Overlay en juego");
+        m.put("In-game overlay", "Overlay en juego");
+        m.put("Use another ZIP", "Usar otro ZIP");
+        m.put("Select a ZIP from storage", "Seleccionar ZIP del almacenamiento");
+        m.put("Add drivers from a ZIP", "Añadir driver desde ZIP");
+        m.put("Try again", "Reintentar");
+        m.put("Less than a minute", "Menos de un minuto");
+
         ES = Collections.unmodifiableMap(m);
     }
 
@@ -339,12 +414,35 @@ public final class I18n {
 
         if (raw.startsWith("All ")) return "Todos " + raw.substring(4);
         if (raw.startsWith("Ready ")) return "Listos " + raw.substring(6);
+        if (raw.startsWith("Building ")) return "Preparando " + raw.substring(9);
         if (raw.startsWith("Not Supported Yet ")) return "Aún no compatibles " + raw.substring(18);
         if (raw.startsWith("Build needed ")) return "Requiere preparación " + raw.substring(13);
         if (raw.startsWith("System · ")) return "Sistema · " + raw.substring(9);
         if (raw.startsWith("Player ")) return "Jugador " + raw.substring(7).replace("none (automatic)", "ninguno (automático)");
         if (raw.startsWith("On · ")) return "Activado · " + raw.substring(5);
         if (raw.startsWith("Off · ")) return "Desactivado · " + raw.substring(6);
+        if (raw.startsWith("The phone's own driver for its ")) return "Controlador integrado para " + raw.substring(31);
+        if (raw.startsWith("This phone's GPU is ")) {
+            return raw.replace("This phone's GPU is ", "La GPU de este dispositivo es ")
+                    .replace("Check each release's supported GPUs.", "Comprueba las GPUs compatibles en cada lanzamiento.")
+                    .replace("Look for drivers made for Adreno ", "Busca controladores para Adreno ");
+        }
+        if (raw.startsWith("Ready, in about ")) return "Listo, en aprox. " + raw.substring(16);
+        if (raw.equals("1 switch on")) return "1 ajuste activo";
+        if (raw.endsWith(" switches on")) return raw.substring(0, raw.length() - 12) + " ajustes activos";
+        if (raw.endsWith(" ready") && raw.contains(" of ")) {
+            return raw.replace(" of ", " de ").replace(" ready", " listos");
+        }
+        if (raw.contains("Less than a minute")) {
+            return raw.replace("Less than a minute", "Menos de un minuto");
+        }
+        if (raw.contains(" | last ") || raw.contains("last ")) {
+            raw = raw.replace("last ", "últ. vez ");
+            return raw;
+        }
+        if (raw.contains("Building") && raw.contains("in progress")) {
+            return raw.replace("Building", "Preparando").replace("in progress", "en progreso");
+        }
         if (raw.startsWith("Played ") && raw.endsWith(" days ago")) {
             return "Jugado hace " + raw.substring(7, raw.length() - 9) + " días";
         }

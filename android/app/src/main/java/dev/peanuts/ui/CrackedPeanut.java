@@ -3,23 +3,27 @@ package dev.peanuts.ui;
 import android.animation.ValueAnimator;
 import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
 import android.view.View;
 import android.view.animation.LinearInterpolator;
 
-/**
- * The cracked peanut of About and of the second display's About page: the app's own peanut (PeanutArt, PrepareCover's) open, its kernels showing. The
- * halves open and close a little, slowly, once every six seconds (each half between 22 and 27 degrees about the foot); no rocking. Still under reduced
- * motion and while the system's animations are off.
- */
-final class CrackedPeanut extends View {
-    private static final long BREATH_MS = 6000;
-    private final PeanutArt art = new PeanutArt();
-    private ValueAnimator anim;
-    private float deg = 24.5f;
+import dev.nxnative.android.R;
 
-    CrackedPeanut(Context c) {
+/**
+ * Valhall Forge emblem for About and the companion screen: draws the Valhall Forge icon inside a subtle pulsing ember ring.
+ */
+public final class CrackedPeanut extends View {
+    private static final long BREATH_MS = 6000;
+    private final Drawable icon;
+    private final Paint glow = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private ValueAnimator anim;
+    private float phase = 0f;
+
+    public CrackedPeanut(Context c) {
         super(c);
-        setLayerType(LAYER_TYPE_SOFTWARE, null);   // clipPath of the halves, on every device (as PrepareCover's)
+        icon = c.getDrawable(R.drawable.pn_icon_valhall_forge);
+        glow.setStyle(Paint.Style.STROKE);
         setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
     }
 
@@ -30,7 +34,7 @@ final class CrackedPeanut extends View {
         anim.setDuration(BREATH_MS);
         anim.setRepeatCount(ValueAnimator.INFINITE);
         anim.setInterpolator(new LinearInterpolator());
-        anim.addUpdateListener(v -> { deg = 24.5f - 2.5f * (float) Math.cos((float) v.getAnimatedValue()); invalidate(); });
+        anim.addUpdateListener(v -> { phase = (float) v.getAnimatedValue(); invalidate(); });
         anim.start();
     }
 
@@ -40,11 +44,19 @@ final class CrackedPeanut extends View {
     }
 
     @Override protected void onDraw(Canvas c) {
-        float s = Math.min(getWidth(), getHeight()) / 108f;
-        c.save();
-        c.translate(getWidth() / 2f - 54 * s, getHeight() / 2f - 56 * s);
-        c.scale(s, s);
-        art.draw(c, 1f, 1f, deg, 255);
-        c.restore();
+        int w = getWidth(), h = getHeight();
+        int size = Math.min(w, h);
+        if (size <= 0) return;
+        float cx = w / 2f, cy = h / 2f;
+        float pulse = 0.5f + 0.5f * (float) Math.sin(phase);
+        glow.setColor(0xFFF59E0B);
+        glow.setAlpha(45 + Math.round(55 * pulse));
+        glow.setStrokeWidth(Math.max(2f, size * 0.03f));
+        c.drawCircle(cx, cy, size * (0.43f + 0.02f * pulse), glow);
+        if (icon != null) {
+            int pad = Math.round(size * (0.14f - 0.015f * pulse));
+            icon.setBounds((w - size) / 2 + pad, (h - size) / 2 + pad, (w + size) / 2 - pad, (h + size) / 2 - pad);
+            icon.draw(c);
+        }
     }
 }

@@ -9,6 +9,8 @@ final class AboutData {
     private AboutData() {}
 
     static final String REPO = "https://github.com/igawa6/peanuts-native";
+    static final String SITE = "https://peanuts-native.dev";   // the website
+    static final String MIRROR = "https://git.peanuts-native.dev/igawa6/peanuts-native";   // the project's own Forgejo, kept if GitHub is unavailable
     static final String CONTRIBUTORS = REPO + "/graphs/contributors";
 
     /** The makers: name, project, page */
@@ -32,7 +34,7 @@ final class AboutData {
 
     /** In the app: name, what it does here, its license, its notice */
     static final String[][] THIRD_PARTY = {
-            {"MaliSX2 0.7.0 (Valhall Fix)", "Vulkan Mali driver by ARMSX2 & bmdhacks (+ Mesa), patched for BOTW", "MIT", "https://github.com/bmdhacks/malisx2"},
+            {"MaliSX2 0.7.0 (Valhall Fix)", "Vulkan Mali driver by ARMSX2 & bmdhacks (+ Mesa), patched for BOTW, TOTK & Odyssey", "MIT", "https://github.com/bmdhacks/malisx2"},
             {"Frame generation", "From Eden and lsfg-vk", "GPL-3.0-or-later", REPO + "/blob/main/android/NOTICE.md"},
             {"FidelityFX FSR 1", "The FSR upscaler", "MIT", REPO + "/blob/main/dm/third_party/README.md"},
             {"libadrenotools", "Loads a custom GPU driver", "BSD-2", REPO + "/blob/main/dm/third_party/README.md"},

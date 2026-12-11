@@ -57,7 +57,7 @@ final class Overlay {
     static final String[][] ITEMS = {
             {"fps", "Frame rate and frame time"},
             {"throttle", "Throttle dot (green / yellow / red)"},
-            {"gpu", "GPU time a frame"},
+            {"gpu", "GPU load, clock and time a frame"},
             {"cpu", "CPU clock caps"},
             {"battery", "Battery temperature and level"},
             {"soc", "SoC temperature (hottest CPU / GPU zone)"},   // PEANUTS: SoC temperature (dev.peanuts.overlay.SocTemp)
@@ -65,19 +65,22 @@ final class Overlay {
             {"driver", "GPU driver"},   // PEANUTS: frame time table (Hud)
             {"tag", "Build tag"},
             {"memory", "Memory: the game's and the phone's"},
+            {"power", "Power draw (W)"},   // PEANUTS: the table's power row (dev.peanuts.overlay.Hud)
     };
 
     /** The master switch and, below it, one switch per item (main screen dialog, in-game settings) */
     static void rows(Context c, LinearLayout box, String masterNote) {
         CheckBox master = new CheckBox(c);
-        master.setText("Show the overlay over the game" + (masterNote != null ? masterNote : ""));
+        master.setTag("master");
+        master.setText(I18n.t("Show the overlay over the game", "Mostrar overlay sobre el juego") + (masterNote != null ? I18n.tr(masterNote) : ""));
         master.setChecked(Prefs.overlay(c));
         box.addView(master);
         List<CheckBox> items = new ArrayList<>();
         int indent = Math.round(24 * c.getResources().getDisplayMetrics().density);
         for (String[] it : ITEMS) {
             CheckBox b = new CheckBox(c);
-            b.setText(it[1]);
+            b.setTag(it[0]);
+            b.setText(labelFor(it[0], it[1]));
             b.setChecked(Prefs.overlayItem(c, it[0]));
             b.setEnabled(master.isChecked());
             b.setOnCheckedChangeListener((v, on) -> Prefs.overlayItem(c, it[0], on));
@@ -87,6 +90,23 @@ final class Overlay {
             items.add(b);
         }
         master.setOnCheckedChangeListener((v, on) -> { Prefs.overlay(c, on); for (CheckBox b : items) b.setEnabled(on); });
+    }
+
+    private static String labelFor(String key, String fallback) {
+        switch (key) {
+            case "fps": return I18n.t(fallback, "FPS y tiempo de cuadro");
+            case "throttle": return I18n.t(fallback, "Indicador térmico (verde / amarillo / rojo)");
+            case "gpu": return I18n.t(fallback, "Uso de GPU, frecuencia y tiempo de cuadro");
+            case "cpu": return I18n.t(fallback, "Límites de frecuencia CPU");
+            case "battery": return I18n.t(fallback, "Temperatura y nivel de batería");
+            case "soc": return I18n.t(fallback, "Temperatura del SoC (CPU / GPU)");
+            case "graph": return I18n.t(fallback, "Gráfica de frame time y 1% low");
+            case "driver": return I18n.t(fallback, "Controlador GPU");
+            case "tag": return I18n.t(fallback, "Etiqueta de compilación");
+            case "memory": return I18n.t(fallback, "Memoria: del juego y del dispositivo");
+            case "power": return I18n.t(fallback, "Consumo de energía (W)");
+            default: return fallback;
+        }
     }
 
     // ---- Readings ----
@@ -207,11 +227,12 @@ final class Overlay {
                 cpu = Prefs.overlayItem(ctx, "cpu"), bat = Prefs.overlayItem(ctx, "battery"), mem = Prefs.overlayItem(ctx, "memory");
         boolean soc = Prefs.overlayItem(ctx, "soc");   // PEANUTS: SoC temperature (SocTemp)
         if (!fps && !dot && !gpu && !cpu && !bat && !mem && !soc && !dev.peanuts.overlay.Hud.extra(ctx)) return null;   // PEANUTS: && !soc (SocTemp), graph / driver items (Hud)
+        boolean pwr = Prefs.overlayItem(ctx, "power");
         if (mem) askMemory();
         if (dot || cpu) readCpu();
         if (dot) { readThermal(); level = level(); note(); }
-        if (bat) readBattery();
-        boolean fresh = (fps || gpu) && Native.fps(rate);
+        if (bat || pwr) readBattery();
+        boolean fresh = (fps || gpu || dev.peanuts.overlay.Hud.extra(ctx)) && Native.fps(rate);
 
         // One short item a line, so that the block fits in the black bar right of the game's 16:9 picture on a wide phone and stays off the game's own HUD
         SpannableStringBuilder s = new SpannableStringBuilder();
@@ -229,11 +250,19 @@ final class Overlay {
         if (fps && fresh) line(s, String.format(Locale.ROOT, "%.1f ms", rate[2]));
         if (fps && (rate[3] == 1 || rate[3] == 2)) line(s, "LSFG");
         if (fps && rate[3] < 0) line(s, "no LSFG");
-        if (gpu && fresh && rate[5] >= 0) line(s, String.format(Locale.ROOT, "GPU %.1f ms", rate[5]));
+        if (gpu && dev.peanuts.overlay.Hud.classic(ctx)) {   // PEANUTS: GPU load % and clock (Hud.gpuText)
+            String gpuVal = dev.peanuts.overlay.Hud.gpuText(rate[5], fresh);   // PEANUTS
+            if (!gpuVal.isEmpty()) line(s, "GPU " + gpuVal);
+        } else if (gpu && fresh && rate[5] >= 0) {
+            line(s, String.format(Locale.ROOT, "GPU %.1f ms", rate[5]));
+        }
         if (cpu) caps(s);
         if (soc) dev.peanuts.overlay.SocTemp.append(s);   // PEANUTS: SoC temperature line (SocTemp)
-        if (bat && batLevel >= 0)
-            line(s, (Float.isNaN(batTemp) ? "" : String.format(Locale.ROOT, "%.0f°C ", batTemp)) + batLevel + (charging ? "% ⚡\uFE0E" : "%"));
+        if (bat && batLevel >= 0) {
+            float w = Prefs.overlayItem(ctx, "power") && dev.peanuts.overlay.Hud.classic(ctx) ? dev.peanuts.overlay.Hud.power(ctx, charging) : Float.NaN;   // PEANUTS: one power reading (Hud.power)
+            line(s, (Float.isNaN(batTemp) ? "" : String.format(Locale.ROOT, "%.0f°C ", batTemp)) + batLevel + (charging ? "% ⚡\uFE0E" : "%")
+                    + dev.peanuts.overlay.FrameStats.powerText(w, charging));
+        }
         if (mem && memTotal > 0) {   // two short lines, as the others: the game process's resident set, then the phone's RAM in use / total, "low" in red when Android says so
             line(s, MemText.app(rss));
             line(s, MemText.system(memTotal, memAvail));

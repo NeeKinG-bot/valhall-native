@@ -45,6 +45,8 @@ public final class MaliDriver {
 
     /** The GPU driver page's hint under Add a driver on a Mali or Immortalis phone */
     static String hint() {
-        return "System Mali drivers on Android 13+ are supported through AHardwareBuffer dmabuf aliasing; custom PanVK builds are optional.";
+        return dev.nxnative.android.I18n.t(
+                "Valhall Native runs natively on Stock Mali and auto-selects MaliSX2 0.7.0 (Valhall Fix) in BOTW, TOTK & Super Mario Odyssey on supported Valhall/5th-Gen GPUs. MaliSX2 and PanVK drivers can also be downloaded below.",
+                "Valhall Native funciona con el driver Stock Mali y activa automáticamente MaliSX2 0.7.0 (Valhall Fix) en BOTW, TOTK y Super Mario Odyssey en GPUs Valhall/5th-Gen compatibles. Abajo también puedes descargar drivers MaliSX2 o PanVK.");
     }
 }
