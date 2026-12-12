@@ -161,6 +161,7 @@
       <div class="field">
         <label id="mLogParseLbl" for="mLogFile">Load .log file (optional auto-fill — required on GitHub)</label>
         <input id="mLogFile" type="file" accept=".log,.txt" />
+        <div id="mLogHint" style="font-size:0.78rem;color:var(--muted);margin-top:2px;"></div>
         <div id="mAutoMsg" class="auto-msg"></div>
       </div>
       <div class="field">
@@ -240,7 +241,8 @@
         lblDrv: "Driver:",
         langBtn: "🌐 Español",
         mTitle: "Submit Compatibility Sample",
-        mLogParseLbl: "Select your .log file (auto-fills GPU/device — must also be attached on GitHub)",
+        mLogParseLbl: "Optional: load .log just to auto-fill your device, GPU & game",
+        mLogHint: "Only reads those fields locally in your browser (nothing is uploaded here). You will still need to attach your .log file on GitHub in the next step.",
         mKindLbl: "Result / Type",
         kPlayable: "🟢 Runs well / Playable",
         kCaveats: "🟡 Runs with issues / Low FPS / Glitches",
@@ -283,7 +285,8 @@
         lblDrv: "Driver:",
         langBtn: "🌐 English",
         mTitle: "Subir muestra de compatibilidad",
-        mLogParseLbl: "Selecciona tu archivo .log (auto-rellena GPU/dispositivo — indispensable subirlo en GitHub)",
+        mLogParseLbl: "Opcional: cargar .log solo para auto-rellenar dispositivo, GPU y juego",
+        mLogHint: "Solo lee esos datos en tu navegador para ahorrarte escribirlos (no sube el archivo). Al abrirse GitHub en el siguiente paso, recuerda adjuntar ahí tu .log.",
         mKindLbl: "Resultado / Tipo",
         kPlayable: "🟢 Va bien / Jugable",
         kCaveats: "🟡 Va lento / Tiene detalles o glitches",
@@ -332,6 +335,7 @@
 
       document.getElementById("mTitle").textContent = t.mTitle;
       document.getElementById("mLogParseLbl").textContent = t.mLogParseLbl;
+      document.getElementById("mLogHint").textContent = t.mLogHint;
       document.getElementById("mKindLbl").textContent = t.mKindLbl;
       document.getElementById("mGameLbl").textContent = t.mGameLbl;
       document.getElementById("mFpsLbl").textContent = t.mFpsLbl;
