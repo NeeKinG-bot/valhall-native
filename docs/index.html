@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Valhall Native — Mali Compatibility</title>
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --card: #141820;
+      --card-hover: #1a202c;
+      --stroke: #262e3d;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --amber: #f59e0b;
+      --ice: #38bdf8;
+      --green: #22c55e;
+      --yellow: #eab308;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 16px 64px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--stroke);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--card);
+      border: 1.5px solid var(--stroke);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+    .sub {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--stroke);
+      background: var(--card);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .btn:hover { background: var(--card-hover); border-color: var(--ice); }
+    .btn.primary { background: var(--amber); color: #111318; border-color: var(--amber); }
+
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 760px) {
+      .controls { grid-template-columns: 1fr; }
+    }
+    input, select {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--stroke);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+    }
+    input:focus, select:focus { border-color: var(--ice); }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--stroke);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip:hover { color: var(--text); border-color: var(--ice); }
+    .chip.active {
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--ice);
+      border-color: var(--ice);
+    }
+
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--stroke);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .game-title {
+      font-weight: 700;
+      font-size: 1.02rem;
+      margin: 0;
+    }
+    .tid {
+      font-family: ui-monospace, monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    .badge {
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .st-playable { background: rgba(34,197,94,.16); color: #4ade80; border: 1px solid rgba(34,197,94,.35); }
+    .st-caveats  { background: rgba(234,179,8,.16); color: #facc15; border: 1px solid rgba(234,179,8,.35); }
+    .st-issues   { background: rgba(239,68,68,.16); color: #f87171; border: 1px solid rgba(239,68,68,.35); }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tag {
+      background: #1d2432;
+      border: 1px solid var(--stroke);
+      border-radius: 8px;
+      padding: 3px 8px;
+      font-size: 0.78rem;
+      color: var(--text);
+    }
+    .tag strong { color: var(--ice); font-weight: 600; }
+    .tag.fps strong { color: var(--amber); }
+    .note {
+      margin: 0;
+      font-size: 0.87rem;
+      color: var(--muted);
+    }
+    .empty {
+      text-align: center;
+      padding: 48px 16px;
+      color: var(--muted);
+      border: 1px dashed var(--stroke);
+      border-radius: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">
+          <svg width="26" height="26" viewBox="0 0 108 108">
+            <path fill="#f59e0b" d="M28,30 L41.5,30 L51.75,50.5 L45,64 Z"/>
+            <path fill="#38bdf8" d="M66.5,30 L80,30 L54,82 L47.25,68.5 Z"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Valhall Native — Mali Compatibility</h1>
+          <p class="sub">Filter by your ARM Mali / Immortalis GPU, device, or game</p>
+        </div>
+      </div>
+      <div class="links">
+        <a class="btn primary" href="https://github.com/NeeKinG-bot/valhall-native/releases/latest" target="_blank">Download APK</a>
+        <a class="btn" href="https://github.com/NeeKinG-bot/valhall-native/issues/new/choose" target="_blank">Report / Log</a>
+      </div>
+    </header>
+
+    <div class="controls">
+      <input id="q" type="search" placeholder="Search game, GPU, SoC, or device (e.g. Mali-G615, POCO X7 Pro, Odyssey)..." />
+      <select id="gpuSelect">
+        <option value="">All GPUs</option>
+      </select>
+      <select id="statusSelect">
+        <option value="">All statuses</option>
+        <option value="playable">Playable</option>
+        <option value="caveats">Caveats / Slow</option>
+        <option value="issues">Issues / Crash</option>
+      </select>
+    </div>
+
+    <div id="gpuChips" class="chips"></div>
+    <div class="meta">
+      <span id="countText">Loading compatibility data...</span>
+      <span id="updatedText"></span>
+    </div>
+    <div id="results" class="grid"></div>
+  </div>
+
+  <script>
+    const JSON_URL = "https://raw.githubusercontent.com/NeeKinG-bot/valhall-native/main/compatibility.json";
+    let allRows = [];
+    let selectedGpu = "";
+
+    const statusLabel = {
+      playable: ["Playable", "st-playable"],
+      caveats: ["Caveats", "st-caveats"],
+      issues: ["Issues", "st-issues"]
+    };
+
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, c => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", """: "&quot;", "'": "&#39;"
+      }[c]));
+    }
+
+    function render() {
+      const q = document.getElementById("q").value.trim().toLowerCase();
+      const st = document.getElementById("statusSelect").value;
+      const gpu = document.getElementById("gpuSelect").value;
+
+      const filtered = allRows.filter(r => {
+        if (gpu && r.gpu !== gpu) return false;
+        if (st && r.status !== st) return false;
+        if (q) {
+          const hay = `${r.name} ${r.titleId} ${r.gpu} ${r.soc} ${r.device} ${r.driver} ${r.note}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById("countText").textContent =
+        `Showing ${filtered.length} report${filtered.length === 1 ? "" : "s"}${gpu ? " for " + gpu : ""}`;
+
+      const box = document.getElementById("results");
+      if (!filtered.length) {
+        box.innerHTML = `<div class="empty">No matching reports yet. Try clearing filters or share your test log on GitHub Issues!</div>`;
+        return;
+      }
+
+      box.innerHTML = filtered.map(r => {
+        const [stTxt, stCls] = statusLabel[r.status] || ["Unknown", "st-caveats"];
+        return `
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="game-title">${esc(r.name)}</h2>
+                <div class="tid">${esc(r.titleId)}</div>
+              </div>
+              <span class="badge ${stCls}">${esc(stTxt)}</span>
+            </div>
+            <div class="tags">
+              <span class="tag"><strong>GPU:</strong> ${esc(r.gpu)}</span>
+              <span class="tag"><strong>Device:</strong> ${esc(r.device)} (${esc(r.soc)})</span>
+              <span class="tag fps"><strong>FPS:</strong> ${esc(r.fps)}</span>
+              <span class="tag"><strong>Driver:</strong> ${esc(r.driver)}</span>
+            </div>
+            <p class="note">${esc(r.note)}</p>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function syncChips() {
+      document.querySelectorAll(".chip").forEach(ch => {
+        ch.classList.toggle("active", ch.dataset.gpu === selectedGpu);
+      });
+    }
+
+    async function init() {
+      try {
+        const res = await fetch(JSON_URL, { cache: "no-store" });
+        const data = await res.json();
+        document.getElementById("updatedText").textContent = data.updated ? `Updated: ${data.updated}` : "";
+
+        const gpus = new Set();
+        for (const [tid, g] of Object.entries(data.games || {})) {
+          for (const rep of (g.reports || [])) {
+            gpus.add(rep.gpu);
+            allRows.push({
+              titleId: tid,
+              name: g.name,
+              gpu: rep.gpu || "",
+              soc: rep.soc || "",
+              device: rep.device || "",
+              status: rep.status || "caveats",
+              fps: rep.fps || "-",
+              driver: rep.driver || "-",
+              note: rep.note || ""
+            });
+          }
+        }
+
+        const gpuList = Array.from(gpus).sort();
+        const sel = document.getElementById("gpuSelect");
+        const chips = document.getElementById("gpuChips");
+
+        const mkChip = (label, val) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "chip" + (val === "" ? " active" : "");
+          b.textContent = label;
+          b.dataset.gpu = val;
+          b.onclick = () => {
+            selectedGpu = val;
+            sel.value = val;
+            syncChips();
+            render();
+          };
+          chips.appendChild(b);
+        };
+
+        mkChip("All GPUs", "");
+        for (const g of gpuList) {
+          const opt = document.createElement("option");
+          opt.value = g;
+          opt.textContent = g;
+          sel.appendChild(opt);
+          mkChip(g, g);
+        }
+
+        sel.onchange = () => { selectedGpu = sel.value; syncChips(); render(); };
+        document.getElementById("q").oninput = render;
+        document.getElementById("statusSelect").onchange = render;
+        render();
+      } catch (e) {
+        document.getElementById("countText").textContent = "Failed to load compatibility.json";
+      }
+    }
+    init();
+  </script>
+</body>
+</html>
