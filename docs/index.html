@@ -23,192 +23,96 @@
       color: var(--text);
       line-height: 1.5;
     }
-    .wrap {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 24px 16px 64px;
-    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 24px 16px 64px; }
     header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 24px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--stroke);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 16px; margin-bottom: 24px; padding-bottom: 18px; border-bottom: 1px solid var(--stroke);
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
+    .brand { display: flex; align-items: center; gap: 14px; }
     .logo {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: var(--card);
-      border: 1.5px solid var(--stroke);
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
+      width: 44px; height: 44px; border-radius: 50%; background: var(--card);
+      border: 1.5px solid var(--stroke); display: grid; place-items: center; flex-shrink: 0;
     }
-    h1 {
-      margin: 0;
-      font-size: 1.35rem;
-      font-weight: 700;
-    }
-    .sub {
-      margin: 2px 0 0;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-    .links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
+    h1 { margin: 0; font-size: 1.35rem; font-weight: 700; }
+    .sub { margin: 2px 0 0; color: var(--muted); font-size: 0.9rem; }
+    .links { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 13px;
-      border-radius: 10px;
-      border: 1px solid var(--stroke);
-      background: var(--card);
-      color: var(--text);
-      text-decoration: none;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px; border-radius: 10px;
+      border: 1px solid var(--stroke); background: var(--card); color: var(--text);
+      text-decoration: none; font-size: 0.85rem; font-weight: 600; cursor: pointer;
     }
     .btn:hover { background: var(--card-hover); border-color: var(--ice); }
     .btn.primary { background: var(--amber); color: #111318; border-color: var(--amber); }
+    .btn.ice { background: rgba(56, 189, 248, 0.14); color: var(--ice); border-color: rgba(56, 189, 248, 0.45); }
 
-    .controls {
-      display: grid;
-      grid-template-columns: 1fr auto auto;
-      gap: 10px;
-      margin-bottom: 14px;
+    .controls { display: grid; grid-template-columns: 1fr auto auto; gap: 10px; margin-bottom: 14px; }
+    @media (max-width: 760px) { .controls { grid-template-columns: 1fr; } }
+    input, select, textarea {
+      width: 100%; padding: 11px 14px; border-radius: 12px; border: 1px solid var(--stroke);
+      background: var(--card); color: var(--text); font-size: 0.95rem; outline: none; font-family: inherit;
     }
-    @media (max-width: 760px) {
-      .controls { grid-template-columns: 1fr; }
-    }
-    input, select {
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--stroke);
-      background: var(--card);
-      color: var(--text);
-      font-size: 0.95rem;
-      outline: none;
-    }
-    input:focus, select:focus { border-color: var(--ice); }
+    input:focus, select:focus, textarea:focus { border-color: var(--ice); }
 
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
     .chip {
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--stroke);
-      background: var(--card);
-      color: var(--muted);
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
+      padding: 6px 12px; border-radius: 999px; border: 1px solid var(--stroke); background: var(--card);
+      color: var(--muted); font-size: 0.82rem; font-weight: 600; cursor: pointer;
     }
     .chip:hover { color: var(--text); border-color: var(--ice); }
-    .chip.active {
-      background: rgba(56, 189, 248, 0.16);
-      color: var(--ice);
-      border-color: var(--ice);
-    }
+    .chip.active { background: rgba(56, 189, 248, 0.16); color: var(--ice); border-color: var(--ice); }
 
     .meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
-      color: var(--muted);
-      font-size: 0.85rem;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+      gap: 8px; margin-bottom: 14px; color: var(--muted); font-size: 0.85rem;
     }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 14px;
-    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
     .card {
-      background: var(--card);
-      border: 1px solid var(--stroke);
-      border-radius: 14px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      background: var(--card); border: 1px solid var(--stroke); border-radius: 14px;
+      padding: 16px; display: flex; flex-direction: column; gap: 10px;
     }
-    .card-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-    }
-    .game-title {
-      font-weight: 700;
-      font-size: 1.02rem;
-      margin: 0;
-    }
-    .tid {
-      font-family: ui-monospace, monospace;
-      font-size: 0.75rem;
-      color: var(--muted);
-    }
-    .badge {
-      padding: 4px 9px;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      white-space: nowrap;
-    }
+    .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .game-title { font-weight: 700; font-size: 1.02rem; margin: 0; }
+    .tid { font-family: ui-monospace, monospace; font-size: 0.75rem; color: var(--muted); }
+    .badge { padding: 4px 9px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; white-space: nowrap; }
     .st-playable { background: rgba(34,197,94,.16); color: #4ade80; border: 1px solid rgba(34,197,94,.35); }
     .st-caveats  { background: rgba(234,179,8,.16); color: #facc15; border: 1px solid rgba(234,179,8,.35); }
     .st-issues   { background: rgba(239,68,68,.16); color: #f87171; border: 1px solid rgba(239,68,68,.35); }
-
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
     .tag {
-      background: #1d2432;
-      border: 1px solid var(--stroke);
-      border-radius: 8px;
-      padding: 3px 8px;
-      font-size: 0.78rem;
-      color: var(--text);
+      background: #1d2432; border: 1px solid var(--stroke); border-radius: 8px;
+      padding: 3px 8px; font-size: 0.78rem; color: var(--text);
     }
     .tag strong { color: var(--ice); font-weight: 600; }
     .tag.fps strong { color: var(--amber); }
-    .note {
-      margin: 0;
-      font-size: 0.87rem;
-      color: var(--muted);
-    }
+    .note { margin: 0; font-size: 0.87rem; color: var(--muted); }
     .empty {
-      text-align: center;
-      padding: 48px 16px;
-      color: var(--muted);
-      border: 1px dashed var(--stroke);
-      border-radius: 14px;
+      text-align: center; padding: 48px 16px; color: var(--muted);
+      border: 1px dashed var(--stroke); border-radius: 14px;
     }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(5, 7, 11, 0.8);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 560px; max-height: 92vh; overflow-y: auto;
+      background: #11151d; border: 1px solid var(--stroke); border-radius: 16px; padding: 20px;
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .modal-head h2 { margin: 0; font-size: 1.15rem; }
+    .close-btn { background: none; border: none; color: var(--muted); font-size: 1.4rem; cursor: pointer; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 540px) { .form-grid { grid-template-columns: 1fr; } }
+    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
+    .field label { font-size: 0.82rem; font-weight: 600; color: var(--muted); }
+    .alert-box {
+      background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.4);
+      border-radius: 10px; padding: 10px 12px; font-size: 0.84rem; color: #fde68a; margin: 10px 0 14px;
+    }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+    .auto-msg { font-size: 0.8rem; color: #4ade80; margin-top: 4px; }
   </style>
 </head>
 <body>
@@ -228,8 +132,8 @@
       </div>
       <div class="links">
         <button id="langBtn" class="btn" type="button">ES / EN</button>
+        <button id="submitBtn" class="btn ice" type="button">+ Submit Sample</button>
         <a id="dlBtn" class="btn primary" href="https://github.com/NeeKinG-bot/valhall-native/releases/latest" target="_blank">Download APK</a>
-        <a id="repBtn" class="btn" href="https://github.com/NeeKinG-bot/valhall-native/issues/new/choose" target="_blank">Report / Log</a>
       </div>
     </header>
 
@@ -247,6 +151,62 @@
     <div id="results" class="grid"></div>
   </div>
 
+  <!-- Submit sample modal -->
+  <div id="modalBackdrop" class="modal-backdrop">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <h2 id="mTitle">Submit Compatibility Sample</h2>
+        <button id="mClose" class="close-btn" type="button">&times;</button>
+      </div>
+      <div class="field">
+        <label id="mLogParseLbl" for="mLogFile">Load .log file (optional auto-fill — required on GitHub)</label>
+        <input id="mLogFile" type="file" accept=".log,.txt" />
+        <div id="mAutoMsg" class="auto-msg"></div>
+      </div>
+      <div class="field">
+        <label id="mKindLbl" for="mKind">Result / Type</label>
+        <select id="mKind"></select>
+      </div>
+      <div class="form-grid">
+        <div class="field">
+          <label id="mGameLbl" for="mGame">Game (or Title ID)</label>
+          <input id="mGame" type="text" placeholder="e.g. Zelda TOTK" />
+        </div>
+        <div class="field">
+          <label id="mFpsLbl" for="mFps">FPS (optional)</label>
+          <input id="mFps" type="text" placeholder="e.g. 30 FPS / 45-60 FPS" />
+        </div>
+      </div>
+      <div class="form-grid">
+        <div class="field">
+          <label id="mDevLbl" for="mDev">Device (optional)</label>
+          <input id="mDev" type="text" placeholder="e.g. POCO X7 Pro" />
+        </div>
+        <div class="field">
+          <label id="mGpuLbl" for="mGpu">GPU / SoC (optional)</label>
+          <input id="mGpu" type="text" placeholder="e.g. Mali-G720 MC7" />
+        </div>
+      </div>
+      <div class="field">
+        <label id="mDrvLbl" for="mDrv">GPU Driver (optional)</label>
+        <input id="mDrv" type="text" placeholder="System driver / MaliSX2 (Valhall Fix)" />
+      </div>
+      <div class="field">
+        <label id="mNotesLbl" for="mNotes">Notes / Issue details (optional)</label>
+        <textarea id="mNotes" rows="3" placeholder="How does it run, or what error/glitch happens?"></textarea>
+      </div>
+      <div id="mAlert" class="alert-box"></div>
+      <div class="field" style="flex-direction:row;align-items:center;gap:8px;">
+        <input id="mConfirm" type="checkbox" style="width:auto;" />
+        <label id="mConfirmLbl" for="mConfirm" style="margin:0;color:var(--text);cursor:pointer;"></label>
+      </div>
+      <div class="modal-actions">
+        <button id="mCancel" class="btn" type="button">Cancel</button>
+        <button id="mSend" class="btn primary" type="button">Continue to GitHub</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const JSON_URL = "./compatibility.json";
     let allRows = [];
@@ -259,7 +219,7 @@
         title: "Valhall Native — Mali Compatibility",
         sub: "Filter by your ARM Mali / Immortalis GPU, device, or game",
         dl: "Download APK",
-        rep: "Report / Log",
+        submitBtn: "+ Submit Sample",
         searchPh: "Search game, GPU, SoC, or device (e.g. Mali-G615, POCO X7 Pro, Odyssey)...",
         allGpus: "All GPUs",
         allStatuses: "All statuses",
@@ -272,19 +232,37 @@
         unknown: "Unknown",
         showing: (n, g) => `Showing ${n} report${n === 1 ? "" : "s"}${g ? " for " + g : ""}`,
         updated: d => `Updated: ${d}`,
-        empty: "No matching reports yet. Try clearing filters or share your test log on GitHub Issues!",
+        empty: "No matching reports yet. Try clearing filters or submit your test sample!",
         loadErr: "Failed to load compatibility.json",
         lblGpu: "GPU:",
         lblDev: "Device:",
         lblFps: "FPS:",
         lblDrv: "Driver:",
-        langBtn: "🌐 Español"
+        langBtn: "🌐 Español",
+        mTitle: "Submit Compatibility Sample",
+        mLogParseLbl: "Select your .log file (auto-fills GPU/device — must also be attached on GitHub)",
+        mKindLbl: "Result / Type",
+        kPlayable: "🟢 Runs well / Playable",
+        kCaveats: "🟡 Runs with issues / Low FPS / Glitches",
+        kIssues: "🔴 Broken / Crash / Black screen",
+        mGameLbl: "Game (optional)",
+        mFpsLbl: "FPS (optional)",
+        mDevLbl: "Device (optional)",
+        mGpuLbl: "GPU / SoC (optional)",
+        mDrvLbl: "GPU Driver (optional)",
+        mNotesLbl: "Notes / Problem description (optional)",
+        mAlert: "⚠️ A .log file is REQUIRED so we can analyze your sample and add it to the compatibility list. When GitHub opens in the next step, drag & drop your .log file into the issue box before clicking Submit!",
+        mConfirmLbl: "I have my .log file ready and will attach it on GitHub.",
+        mCancel: "Cancel",
+        mSend: "Open GitHub & Attach .log",
+        needConfirm: "Please check the confirmation box confirming you will attach your .log file on GitHub.",
+        autoFilled: "Auto-filled from your .log! Remember to attach this same .log file on GitHub."
       },
       es: {
         title: "Valhall Native — Compatibilidad Mali",
         sub: "Filtra por tu GPU ARM Mali / Immortalis, dispositivo o juego",
         dl: "Descargar APK",
-        rep: "Reportar / Log",
+        submitBtn: "+ Subir muestra",
         searchPh: "Buscar juego, GPU, SoC o dispositivo (ej. Mali-G615, POCO X7 Pro, Odyssey)...",
         allGpus: "Todas las GPUs",
         allStatuses: "Todos los estados",
@@ -297,13 +275,31 @@
         unknown: "Desconocido",
         showing: (n, g) => `Mostrando ${n} reporte${n === 1 ? "" : "s"}${g ? " para " + g : ""}`,
         updated: d => `Actualizado: ${d}`,
-        empty: "Aún no hay reportes que coincidan. Prueba limpiar los filtros o comparte tu log en GitHub Issues.",
+        empty: "Aún no hay reportes que coincidan. Prueba limpiar los filtros o sube tu muestra!",
         loadErr: "Error al cargar compatibility.json",
         lblGpu: "GPU:",
         lblDev: "Dispositivo:",
         lblFps: "FPS:",
         lblDrv: "Driver:",
-        langBtn: "🌐 English"
+        langBtn: "🌐 English",
+        mTitle: "Subir muestra de compatibilidad",
+        mLogParseLbl: "Selecciona tu archivo .log (auto-rellena GPU/dispositivo — indispensable subirlo en GitHub)",
+        mKindLbl: "Resultado / Tipo",
+        kPlayable: "🟢 Va bien / Jugable",
+        kCaveats: "🟡 Va lento / Tiene detalles o glitches",
+        kIssues: "🔴 Problema grave / Crash / Pantalla negra",
+        mGameLbl: "Juego (opcional)",
+        mFpsLbl: "FPS (opcional)",
+        mDevLbl: "Dispositivo (opcional)",
+        mGpuLbl: "GPU / SoC (opcional)",
+        mDrvLbl: "Driver GPU (opcional)",
+        mNotesLbl: "Notas / Qué ocurrió (opcional)",
+        mAlert: "⚠️ El archivo .log es INDISPENSABLE para analizar tu muestra y sumarla a la tabla. Cuando se abra GitHub en el siguiente paso, arrastra o adjunta tu archivo .log en el cuadro antes de darle a Submit!",
+        mConfirmLbl: "Tengo listo mi archivo .log y lo adjuntaré en GitHub.",
+        mCancel: "Cancelar",
+        mSend: "Ir a GitHub y adjuntar .log",
+        needConfirm: "Por favor marca la casilla confirmando que adjuntarás tu archivo .log en GitHub.",
+        autoFilled: "¡Datos detectados desde tu .log! Recuerda adjuntar este mismo .log en GitHub."
       }
     };
 
@@ -329,10 +325,33 @@
       document.getElementById("titleTxt").textContent = t.title;
       document.getElementById("subTxt").textContent = t.sub;
       document.getElementById("dlBtn").textContent = t.dl;
-      document.getElementById("repBtn").textContent = t.rep;
+      document.getElementById("submitBtn").textContent = t.submitBtn;
       document.getElementById("q").placeholder = t.searchPh;
       document.getElementById("langBtn").textContent = t.langBtn;
       if (dataUpdated) document.getElementById("updatedText").textContent = t.updated(dataUpdated);
+
+      document.getElementById("mTitle").textContent = t.mTitle;
+      document.getElementById("mLogParseLbl").textContent = t.mLogParseLbl;
+      document.getElementById("mKindLbl").textContent = t.mKindLbl;
+      document.getElementById("mGameLbl").textContent = t.mGameLbl;
+      document.getElementById("mFpsLbl").textContent = t.mFpsLbl;
+      document.getElementById("mDevLbl").textContent = t.mDevLbl;
+      document.getElementById("mGpuLbl").textContent = t.mGpuLbl;
+      document.getElementById("mDrvLbl").textContent = t.mDrvLbl;
+      document.getElementById("mNotesLbl").textContent = t.mNotesLbl;
+      document.getElementById("mAlert").textContent = t.mAlert;
+      document.getElementById("mConfirmLbl").textContent = t.mConfirmLbl;
+      document.getElementById("mCancel").textContent = t.mCancel;
+      document.getElementById("mSend").textContent = t.mSend;
+
+      const mk = document.getElementById("mKind");
+      const curMk = mk.value || "playable";
+      mk.innerHTML = `
+        <option value="playable">${esc(t.kPlayable)}</option>
+        <option value="caveats">${esc(t.kCaveats)}</option>
+        <option value="issues">${esc(t.kIssues)}</option>
+      `;
+      mk.value = curMk;
 
       const stSel = document.getElementById("statusSelect");
       const curSt = stSel.value;
@@ -409,8 +428,77 @@
       });
     }
 
+    function setupModal() {
+      const bd = document.getElementById("modalBackdrop");
+      document.getElementById("submitBtn").onclick = () => bd.classList.add("open");
+      document.getElementById("mClose").onclick = () => bd.classList.remove("open");
+      document.getElementById("mCancel").onclick = () => bd.classList.remove("open");
+      bd.onclick = e => { if (e.target === bd) bd.classList.remove("open"); };
+
+      document.getElementById("mLogFile").onchange = async e => {
+        const f = e.target.files[0];
+        if (!f) return;
+        const head = await f.slice(0, 32768).text();
+        const mGame = head.match(/host libnxhost\.so;\s*(.+?)\s+(0100[0-9A-Fa-f]{12})/);
+        if (mGame && !document.getElementById("mGame").value) {
+          document.getElementById("mGame").value = `${mGame[1]} (${mGame[2]})`;
+        }
+        const mDev = head.match(/\[nxlaunch\] device\s+([^,]+),/);
+        if (mDev && !document.getElementById("mDev").value) {
+          document.getElementById("mDev").value = mDev[1].trim();
+        }
+        const mGpu = head.match(/\[readiness\][^;]+;\s*([^,]+),\s*Vulkan/);
+        if (mGpu && !document.getElementById("mGpu").value) {
+          document.getElementById("mGpu").value = mGpu[1].trim();
+        }
+        const mDrv = head.match(/\[nxlaunch\] GPU driver:\s*([^\n(]+)/);
+        if (mDrv && !document.getElementById("mDrv").value) {
+          document.getElementById("mDrv").value = mDrv[1].trim();
+        }
+        document.getElementById("mAutoMsg").textContent = I18N[lang].autoFilled;
+      };
+
+      document.getElementById("mSend").onclick = () => {
+        const t = I18N[lang];
+        if (!document.getElementById("mConfirm").checked) {
+          alert(t.needConfirm);
+          return;
+        }
+        const kind = document.getElementById("mKind").value;
+        const game = document.getElementById("mGame").value.trim() || "Unspecified game";
+        const fps = document.getElementById("mFps").value.trim() || "-";
+        const dev = document.getElementById("mDev").value.trim() || "-";
+        const gpu = document.getElementById("mGpu").value.trim() || "-";
+        const drv = document.getElementById("mDrv").value.trim() || "-";
+        const notes = document.getElementById("mNotes").value.trim() || "-";
+
+        const tag = kind === "playable" ? "[Compatibility]" : "[Sample / Issue]";
+        const title = `${tag} ${game} (${gpu})`;
+        const body = [
+          `### Compatibility Sample`,
+          `- **Result:** ${kind}`,
+          `- **Game:** ${game}`,
+          `- **FPS:** ${fps}`,
+          `- **Device:** ${dev}`,
+          `- **GPU / SoC:** ${gpu}`,
+          `- **Driver:** ${drv}`,
+          ``,
+          `### Notes`,
+          notes,
+          ``,
+          `### Log file (REQUIRED — drag & drop your .log file below before submitting)`,
+          `<!-- Attach your .log file here -->`
+        ].join("\n");
+
+        const ghUrl = `https://github.com/NeeKinG-bot/valhall-native/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+        window.open(ghUrl, "_blank");
+        bd.classList.remove("open");
+      };
+    }
+
     async function init() {
       applyStaticTexts();
+      setupModal();
       document.getElementById("langBtn").onclick = () => {
         lang = lang === "es" ? "en" : "es";
         localStorage.setItem("valhall_compat_lang", lang);
