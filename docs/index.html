@@ -366,7 +366,7 @@
         if (gpu && r.gpu !== gpu) return false;
         if (st && r.status !== st) return false;
         if (q) {
-          const hay = `${r.name} ${r.titleId} ${r.gpu} ${r.soc} ${r.device} ${r.driver} ${r.note}`.toLowerCase();
+          const hay = `${r.name} ${r.titleId} ${r.gpu} ${r.soc} ${r.device} ${r.driver} ${r.note} ${r.note_es}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -397,7 +397,7 @@
               <span class="tag fps"><strong>${esc(t.lblFps)}</strong> ${esc(r.fps)}</span>
               <span class="tag"><strong>${esc(t.lblDrv)}</strong> ${esc(r.driver)}</span>
             </div>
-            <p class="note">${esc(r.note)}</p>
+            <p class="note">${esc(lang === "es" ? r.note_es : r.note)}</p>
           </article>
         `;
       }).join("");
@@ -437,7 +437,8 @@
               status: rep.status || "caveats",
               fps: rep.fps || "-",
               driver: rep.driver || "-",
-              note: rep.note || ""
+              note: rep.note || "",
+              note_es: rep.note_es || rep.note || ""
             });
           }
         }
