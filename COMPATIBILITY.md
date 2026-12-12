@@ -19,6 +19,7 @@ Community-verified compatibility reports for **Valhall Native** on ARM Mali & Im
 | **Zelda: Breath of the Wild** | `01007EF00011E000` | 🟢 Playable | Mali-G615 MC6 (Dimensity 8300 · RG557) | MaliSX2 (Valhall Fix, auto) | ~29–30 FPS | Smooth at 720p handheld (`DM_OPMODE=0`). |
 | **Zelda: Tears of the Kingdom** | `0100F2C0115B6000` | 🟢 Playable | Mali-G615 MC6 (Dimensity 8300 · RG557) | MaliSX2 (Valhall Fix, auto) | ~25–30 FPS | Valhall Fix resolves black eyes, water & torch glitches. |
 | **Zelda: Echoes of Wisdom** | `01008CF01BAAC000` | 🟢 Playable | ARM Mali (Valhall / 5th-Gen) | MaliSX2 (Valhall Fix v3, auto in v2.0.1) | Playable | Avoids System driver crash and temple-exit black screen. |
+| **Super Mario Odyssey** | `0100000000010000` | 🟢 Playable | Mali-G615 MC6 (Dimensity 8300 · RG557) | MaliSX2 (Valhall Fix, auto) | ~60 FPS (Turbo) | Smooth 60 FPS in Turbo mode with Valhall Fix. |
 | **Super Mario Odyssey** | `0100000000010000` | 🟢 Playable | Mali-G720 MC7 (Dimensity 8400 · POCO X7 Pro) | MaliSX2 (Valhall Fix, auto) | 30–45 FPS (up to 59) | GPU-bound in heavy areas; v2.0.1 improves shader pacing. |
 | **Super Mario Odyssey** | `0100000000010000` | 🟢 Playable | Mali-G615 MC6 (Dimensity 8350 · Pova 7 Ultra) | MaliSX2 (Valhall Fix, auto) | ~40 FPS | Use 30 FPS cap for steady pacing or 0.75x for higher FPS. |
 | **Super Mario Odyssey** | `0100000000010000` | 🟡 Slow | Mali-G68 MP5 (Exynos 1380 · Tab S9 FE) | System / MaliSX2 | 14–20 FPS | GPU-bound on 5-core Mali-G68; keep 1x resolution & 30 FPS cap. |
