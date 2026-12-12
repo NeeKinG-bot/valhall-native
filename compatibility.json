@@ -48,6 +48,15 @@
       "name": "Super Mario Odyssey",
       "reports": [
         {
+          "gpu": "Mali-G615 MC6",
+          "soc": "Dimensity 8300",
+          "device": "Anbernic RG557",
+          "status": "playable",
+          "fps": "~60 FPS (Turbo)",
+          "driver": "MaliSX2 0.7.0 (Valhall Fix)",
+          "note": "Reaches 60 FPS in Turbo mode with Valhall Fix."
+        },
+        {
           "gpu": "Mali-G720 MC7",
           "soc": "Dimensity 8400 Ultra",
           "device": "POCO X7 Pro",
