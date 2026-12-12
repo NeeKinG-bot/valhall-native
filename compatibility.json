@@ -1,0 +1,192 @@
+{
+  "version": 1,
+  "updated": "2026-12-12",
+  "games": {
+    "01007EF00011E000": {
+      "name": "The Legend of Zelda: Breath of the Wild",
+      "reports": [
+        {
+          "gpu": "Mali-G615 MC6",
+          "soc": "Dimensity 8300",
+          "device": "Anbernic RG557",
+          "status": "playable",
+          "fps": "~29-30 FPS",
+          "driver": "MaliSX2 0.7.0 (Valhall Fix)",
+          "note": "Stable at 720p handheld (DM_OPMODE=0)."
+        }
+      ]
+    },
+    "0100F2C0115B6000": {
+      "name": "The Legend of Zelda: Tears of the Kingdom",
+      "reports": [
+        {
+          "gpu": "Mali-G615 MC6",
+          "soc": "Dimensity 8300",
+          "device": "Anbernic RG557",
+          "status": "playable",
+          "fps": "~25-30 FPS",
+          "driver": "MaliSX2 0.7.0 (Valhall Fix)",
+          "note": "Valhall Fix resolves black eyes, water and torch glitches."
+        }
+      ]
+    },
+    "01008CF01BAAC000": {
+      "name": "The Legend of Zelda: Echoes of Wisdom",
+      "reports": [
+        {
+          "gpu": "Mali (Valhall/5th-Gen)",
+          "soc": "ARM Mali",
+          "device": "Community",
+          "status": "playable",
+          "fps": "Playable",
+          "driver": "MaliSX2 0.7.0 (Valhall Fix v3)",
+          "note": "Auto-enabled in v2.0.1; avoids System driver crash and temple-exit black screen."
+        }
+      ]
+    },
+    "0100000000010000": {
+      "name": "Super Mario Odyssey",
+      "reports": [
+        {
+          "gpu": "Mali-G720 MC7",
+          "soc": "Dimensity 8400 Ultra",
+          "device": "POCO X7 Pro",
+          "status": "playable",
+          "fps": "30-45 FPS (up to 59)",
+          "driver": "MaliSX2 0.7.0 (Valhall Fix)",
+          "note": "GPU-bound in heavy areas; v2.0.1 improves shader pacing."
+        },
+        {
+          "gpu": "Mali-G615 MC6",
+          "soc": "Dimensity 8350",
+          "device": "Pova 7 Ultra",
+          "status": "playable",
+          "fps": "~40 FPS",
+          "driver": "MaliSX2 0.7.0 (Valhall Fix)",
+          "note": "Use 30 FPS cap for steady pacing or 0.75x for higher FPS."
+        },
+        {
+          "gpu": "Mali-G68 MP5",
+          "soc": "Exynos 1380",
+          "device": "Galaxy Tab S9 FE",
+          "status": "caveats",
+          "fps": "14-20 FPS",
+          "driver": "System / MaliSX2",
+          "note": "GPU-bound on 5-core Mali-G68; keep 1x resolution and 30 FPS cap."
+        }
+      ]
+    },
+    "0100152000022000": {
+      "name": "Mario Kart 8 Deluxe",
+      "reports": [
+        {
+          "gpu": "Mali-G615 MC6",
+          "soc": "Dimensity 8350",
+          "device": "Xiaomi 14T",
+          "status": "playable",
+          "fps": "~42-45+ FPS",
+          "driver": "System driver",
+          "note": "v2.0.1 raises learned view format table to 256 pairs."
+        }
+      ]
+    },
+    "0100DBF01000A000": {
+      "name": "Burnout Paradise Remastered",
+      "reports": [
+        {
+          "gpu": "Mali-G615 MC6",
+          "soc": "Dimensity 8350",
+          "device": "Xiaomi 14T",
+          "status": "playable",
+          "fps": "60 FPS",
+          "driver": "System driver",
+          "note": "Set a user profile picture in Settings > Users on v2.0.0/v2.0.1."
+        }
+      ]
+    },
+    "010076F0049A2000": {
+      "name": "Crash Bandicoot 4: It's About Time",
+      "reports": [
+        {
+          "gpu": "Mali-G615 MC6",
+          "soc": "Dimensity 8300",
+          "device": "Pova 7 Ultra",
+          "status": "playable",
+          "fps": "50-56 FPS",
+          "driver": "MaliSX2 0.7.0 (Valhall Fix)",
+          "note": "Set 30 FPS cap for steady pacing or 0.75x."
+        }
+      ]
+    },
+    "010055D009F78000": {
+      "name": "Fire Emblem: Three Houses",
+      "reports": [
+        {
+          "gpu": "Mali-G720 MC7",
+          "soc": "Dimensity 8400 Ultra",
+          "device": "POCO X7 Pro",
+          "status": "playable",
+          "fps": "30 FPS",
+          "driver": "System driver",
+          "note": "Stable 30 FPS in-game; longer initial load times."
+        }
+      ]
+    },
+    "010003F003A34000": {
+      "name": "Pokémon: Let's Go, Pikachu!",
+      "reports": [
+        {
+          "gpu": "Mali-G615 MC2",
+          "soc": "Mali 2-core",
+          "device": "vivo I2507",
+          "status": "caveats",
+          "fps": "~30 FPS",
+          "driver": "MaliSX2 0.7.0 (Valhall Fix)",
+          "note": "Set 30 FPS cap and PN_AUDIO_FOLLOW=0 if audio crackles."
+        }
+      ]
+    },
+    "010012101468C000": {
+      "name": "Metroid Prime Remastered",
+      "reports": [
+        {
+          "gpu": "Mali-G615 MC6",
+          "soc": "Dimensity 8350",
+          "device": "Pova 7 Ultra",
+          "status": "caveats",
+          "fps": "60 FPS",
+          "driver": "System / MaliSX2",
+          "note": "World/model textures render black (missing transform_feedback & pool aliasing)."
+        }
+      ]
+    },
+    "01002C9022770000": {
+      "name": "Trails in the Sky 1st Chapter",
+      "reports": [
+        {
+          "gpu": "Mali-G720 MC7",
+          "soc": "Dimensity 8400 Ultra",
+          "device": "POCO X7 Pro",
+          "status": "issues",
+          "fps": "4 FPS (v2.0.0)",
+          "driver": "System driver",
+          "note": "Ran 27-30 FPS on v1.1.0; CPU texture re-upload bottleneck under investigation."
+        }
+      ]
+    },
+    "010062E01FE0C000": {
+      "name": "Digimon Story: Time Stranger",
+      "reports": [
+        {
+          "gpu": "Immortalis-G925",
+          "soc": "Dimensity 9500s",
+          "device": "Poco X8 Pro Max",
+          "status": "issues",
+          "fps": "10-19 FPS (PanVK)",
+          "driver": "System / MaliSX2",
+          "note": "System driver crashes (SIGSEGV); investigating G925 log on v2.0.1."
+        }
+      ]
+    }
+  }
+}
