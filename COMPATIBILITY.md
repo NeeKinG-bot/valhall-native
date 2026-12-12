@@ -1,5 +1,7 @@
 # Valhall Native — Mali Compatibility List
 
+> 🔍 **Interactive Search & GPU Filter:** [**Open Valhall Native Compatibility Explorer**](https://neeking-bot.github.io/valhall-native/) (filter by your Mali/Immortalis GPU, device, or game).
+
 Community-verified compatibility reports for **Valhall Native** on ARM Mali & Immortalis GPUs.
 
 > **Note:** Valhall Native supports the ~259 games from the upstream Peanuts Native catalog. Only games with **verified test reports or logs** are listed below — the rest are currently untested on Mali.  
