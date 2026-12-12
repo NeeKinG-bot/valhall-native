@@ -12,7 +12,8 @@
           "status": "playable",
           "fps": "~29-30 FPS",
           "driver": "MaliSX2 0.7.0 (Valhall Fix)",
-          "note": "Stable at 720p handheld (DM_OPMODE=0)."
+          "note": "Stable at 720p handheld (DM_OPMODE=0).",
+          "note_es": "Estable a 720p en modo portátil (DM_OPMODE=0)."
         }
       ]
     },
@@ -26,7 +27,8 @@
           "status": "playable",
           "fps": "~25-30 FPS",
           "driver": "MaliSX2 0.7.0 (Valhall Fix)",
-          "note": "Valhall Fix resolves black eyes, water and torch glitches."
+          "note": "Valhall Fix resolves black eyes, water and torch glitches.",
+          "note_es": "Valhall Fix corrige ojos negros y errores gráficos en agua y antorchas."
         }
       ]
     },
@@ -40,7 +42,8 @@
           "status": "playable",
           "fps": "Playable",
           "driver": "MaliSX2 0.7.0 (Valhall Fix v3)",
-          "note": "Auto-enabled in v2.0.1; avoids System driver crash and temple-exit black screen."
+          "note": "Auto-enabled in v2.0.1; avoids System driver crash and temple-exit black screen.",
+          "note_es": "Activado automáticamente en v2.0.1; evita el crash del driver de sistema y la pantalla negra al salir de templos."
         }
       ]
     },
@@ -54,7 +57,8 @@
           "status": "playable",
           "fps": "~60 FPS (Turbo)",
           "driver": "MaliSX2 0.7.0 (Valhall Fix)",
-          "note": "Reaches 60 FPS in Turbo mode with Valhall Fix."
+          "note": "Reaches 60 FPS in Turbo mode with Valhall Fix.",
+          "note_es": "Alcanza 60 FPS en modo Turbo con Valhall Fix."
         },
         {
           "gpu": "Mali-G720 MC7",
@@ -63,7 +67,8 @@
           "status": "playable",
           "fps": "30-45 FPS (up to 59)",
           "driver": "MaliSX2 0.7.0 (Valhall Fix)",
-          "note": "GPU-bound in heavy areas; v2.0.1 improves shader pacing."
+          "note": "GPU-bound in heavy areas; v2.0.1 improves shader pacing.",
+          "note_es": "Limitado por GPU en zonas pesadas; v2.0.1 mejora la fluidez al compilar shaders."
         },
         {
           "gpu": "Mali-G615 MC6",
@@ -72,7 +77,8 @@
           "status": "playable",
           "fps": "~40 FPS",
           "driver": "MaliSX2 0.7.0 (Valhall Fix)",
-          "note": "Use 30 FPS cap for steady pacing or 0.75x for higher FPS."
+          "note": "Use 30 FPS cap for steady pacing or 0.75x for higher FPS.",
+          "note_es": "Usa límite de 30 FPS para mayor estabilidad o 0.75x para más FPS."
         },
         {
           "gpu": "Mali-G68 MP5",
@@ -81,7 +87,8 @@
           "status": "caveats",
           "fps": "14-20 FPS",
           "driver": "System / MaliSX2",
-          "note": "GPU-bound on 5-core Mali-G68; keep 1x resolution and 30 FPS cap."
+          "note": "GPU-bound on 5-core Mali-G68; keep 1x resolution and 30 FPS cap.",
+          "note_es": "Limitado por GPU en Mali-G68 de 5 núcleos; mantener resolución 1x y límite de 30 FPS."
         }
       ]
     },
@@ -95,7 +102,8 @@
           "status": "playable",
           "fps": "~42-45+ FPS",
           "driver": "System driver",
-          "note": "v2.0.1 raises learned view format table to 256 pairs."
+          "note": "v2.0.1 raises learned view format table to 256 pairs.",
+          "note_es": "v2.0.1 amplía la tabla de formatos aprendidos a 256 pares."
         }
       ]
     },
@@ -109,7 +117,8 @@
           "status": "playable",
           "fps": "60 FPS",
           "driver": "System driver",
-          "note": "Set a user profile picture in Settings > Users on v2.0.0/v2.0.1."
+          "note": "Set a user profile picture in Settings > Users on v2.0.0/v2.0.1.",
+          "note_es": "Pon una foto de perfil en Ajustes > Usuarios en v2.0.0/v2.0.1."
         }
       ]
     },
@@ -123,7 +132,8 @@
           "status": "playable",
           "fps": "50-56 FPS",
           "driver": "MaliSX2 0.7.0 (Valhall Fix)",
-          "note": "Set 30 FPS cap for steady pacing or 0.75x."
+          "note": "Set 30 FPS cap for steady pacing or 0.75x.",
+          "note_es": "Usa límite de 30 FPS para fluidez estable o 0.75x."
         }
       ]
     },
@@ -137,7 +147,8 @@
           "status": "playable",
           "fps": "30 FPS",
           "driver": "System driver",
-          "note": "Stable 30 FPS in-game; longer initial load times."
+          "note": "Stable 30 FPS in-game; longer initial load times.",
+          "note_es": "30 FPS estables en partida; tiempos de carga iniciales algo largos."
         }
       ]
     },
@@ -151,7 +162,8 @@
           "status": "caveats",
           "fps": "~30 FPS",
           "driver": "MaliSX2 0.7.0 (Valhall Fix)",
-          "note": "Set 30 FPS cap and PN_AUDIO_FOLLOW=0 if audio crackles."
+          "note": "Set 30 FPS cap and PN_AUDIO_FOLLOW=0 if audio crackles.",
+          "note_es": "Usa límite de 30 FPS y PN_AUDIO_FOLLOW=0 si el audio cruje."
         }
       ]
     },
@@ -165,7 +177,8 @@
           "status": "caveats",
           "fps": "60 FPS",
           "driver": "System / MaliSX2",
-          "note": "World/model textures render black (missing transform_feedback & pool aliasing)."
+          "note": "World/model textures render black (missing transform_feedback & pool aliasing).",
+          "note_es": "Texturas del mundo/modelos en negro (faltan transform_feedback y pool aliasing)."
         }
       ]
     },
@@ -179,7 +192,8 @@
           "status": "issues",
           "fps": "4 FPS (v2.0.0)",
           "driver": "System driver",
-          "note": "Ran 27-30 FPS on v1.1.0; CPU texture re-upload bottleneck under investigation."
+          "note": "Ran 27-30 FPS on v1.1.0; CPU texture re-upload bottleneck under investigation.",
+          "note_es": "Iba a 27-30 FPS en v1.1.0; cuello de botella en CPU con texturas bajo investigación."
         }
       ]
     },
@@ -193,7 +207,8 @@
           "status": "issues",
           "fps": "10-19 FPS (PanVK)",
           "driver": "System / MaliSX2",
-          "note": "System driver crashes (SIGSEGV); investigating G925 log on v2.0.1."
+          "note": "System driver crashes (SIGSEGV); investigating G925 log on v2.0.1.",
+          "note_es": "El driver de sistema crashea (SIGSEGV); investigando log en G925 con v2.0.1."
         }
       ]
     }
