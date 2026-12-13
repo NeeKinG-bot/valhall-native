@@ -12,8 +12,8 @@
           "status": "playable",
           "fps": "~29-30 FPS",
           "driver": "MaliSX2 0.7.0 (Valhall Fix)",
-          "note": "Stable at 720p handheld (DM_OPMODE=0).",
-          "note_es": "Estable a 720p en modo portátil (DM_OPMODE=0)."
+          "note": "Stable 30 FPS at 720p handheld (DM_OPMODE=0); reaches ~60 FPS with ZeroFG 2x in v2.1.0 (pair with Bilinear for lower thermals).",
+          "note_es": "Estable a 30 FPS a 720p portátil (DM_OPMODE=0); alcanza ~60 FPS con ZeroFG 2x en v2.1.0 (usa Bilinear para menos calor)."
         }
       ]
     },
@@ -29,6 +29,16 @@
           "driver": "MaliSX2 0.7.0 (Valhall Fix)",
           "note": "Valhall Fix resolves black eyes, water and torch glitches.",
           "note_es": "Valhall Fix corrige ojos negros y errores gráficos en agua y antorchas."
+        },
+        {
+          "gpu": "Immortalis-G925",
+          "soc": "Dimensity 9500s",
+          "device": "Poco X8 Pro Max",
+          "status": "issues",
+          "fps": "Freezes",
+          "driver": "System driver",
+          "note": "Freezes/crashes with System driver (GROUP_ERROR_FATAL); awaiting MaliSX2/PanVK test.",
+          "note_es": "Se congela con el driver de sistema (GROUP_ERROR_FATAL); pendiente de prueba con MaliSX2/PanVK."
         }
       ]
     },
@@ -36,14 +46,14 @@
       "name": "The Legend of Zelda: Echoes of Wisdom",
       "reports": [
         {
-          "gpu": "Mali (Valhall/5th-Gen)",
-          "soc": "ARM Mali",
-          "device": "Community",
+          "gpu": "Mali-G720 MC7",
+          "soc": "Dimensity 8400 Ultra",
+          "device": "POCO X7 Pro / Mali Valhall+",
           "status": "playable",
-          "fps": "Playable",
-          "driver": "MaliSX2 0.7.0 (Valhall Fix v3)",
-          "note": "Auto-enabled in v2.0.1; avoids System driver crash and temple-exit black screen.",
-          "note_es": "Activado automáticamente en v2.0.1; evita el crash del driver de sistema y la pantalla negra al salir de templos."
+          "fps": "~25-30 FPS",
+          "driver": "MaliSX2 0.7.0 (Valhall Fix v4, auto)",
+          "note": "Auto-enabled; avoids System driver crash and temple-exit black screen.",
+          "note_es": "Activado automáticamente; evita el crash del driver de sistema y la pantalla negra al salir de templos."
         }
       ]
     },
@@ -92,6 +102,31 @@
         }
       ]
     },
+    "010012101468C000": {
+      "name": "Metroid Prime Remastered",
+      "reports": [
+        {
+          "gpu": "Mali-G615 MC6",
+          "soc": "Dimensity 8300",
+          "device": "Anbernic RG557",
+          "status": "playable",
+          "fps": "58-60 FPS",
+          "driver": "MaliSX2 0.7.0 (Valhall Fix v4, auto)",
+          "note": "Fixed in v2.1.0 (vs-to-cs, 3D Z-slabs, BC6H decode) with auto MaliSX2.",
+          "note_es": "Corregido en v2.1.0 (vs-to-cs, Z-slabs 3D, decode BC6H) con MaliSX2 automático."
+        },
+        {
+          "gpu": "Mali-G615 MC6",
+          "soc": "Dimensity 8350",
+          "device": "Pova 7 Ultra",
+          "status": "playable",
+          "fps": "60 FPS",
+          "driver": "MaliSX2 0.7.0 (Valhall Fix v4, auto)",
+          "note": "Black textures fixed in v2.1.0 (was broken on v2.0.x).",
+          "note_es": "Texturas negras corregidas en v2.1.0 (fallaba en v2.0.x)."
+        }
+      ]
+    },
     "0100152000022000": {
       "name": "Mario Kart 8 Deluxe",
       "reports": [
@@ -104,6 +139,41 @@
           "driver": "System driver",
           "note": "v2.0.1 raises learned view format table to 256 pairs.",
           "note_es": "v2.0.1 amplía la tabla de formatos aprendidos a 256 pares."
+        },
+        {
+          "gpu": "Mali-G615 MC6",
+          "soc": "Dimensity 8300",
+          "device": "Anbernic RG557",
+          "status": "playable",
+          "fps": "~50-60 FPS",
+          "driver": "System / MaliSX2",
+          "note": "Playable in handheld mode with Valhall Auto-Tune.",
+          "note_es": "Jugable en modo portátil con Auto-Tune de Valhall."
+        }
+      ]
+    },
+    "0100F9F00C696000": {
+      "name": "Crash Team Racing Nitro-Fueled",
+      "reports": [
+        {
+          "gpu": "Mali-G615 MC6",
+          "soc": "Dimensity 8300",
+          "device": "Anbernic RG557",
+          "status": "playable",
+          "fps": "30 FPS",
+          "driver": "MaliSX2 0.7.0 (Valhall Fix v4)",
+          "note": "0 audio dropouts in v2.1.0 (audio thread priority fix).",
+          "note_es": "0 cortes de audio en v2.1.0 (fix de prioridad de audio)."
+        },
+        {
+          "gpu": "Mali-G615 MC6",
+          "soc": "Dimensity 8350",
+          "device": "OnePlus Nord CE 5",
+          "status": "playable",
+          "fps": "Stable 60 FPS",
+          "driver": "MaliSX2 0.7.0 (Valhall Fix)",
+          "note": "Stable 60 FPS (8 GB RAM). Audio glitch fix included in v2.1.0.",
+          "note_es": "60 FPS estables (8 GB RAM). Fix de audio incluido en v2.1.0."
         }
       ]
     },
@@ -122,7 +192,7 @@
         }
       ]
     },
-    "010076F0049A2000": {
+    "010073401175E000": {
       "name": "Crash Bandicoot 4: It's About Time",
       "reports": [
         {
@@ -134,21 +204,6 @@
           "driver": "MaliSX2 0.7.0 (Valhall Fix)",
           "note": "Set 30 FPS cap for steady pacing or 0.75x.",
           "note_es": "Usa límite de 30 FPS para fluidez estable o 0.75x."
-        }
-      ]
-    },
-    "010055D009F78000": {
-      "name": "Fire Emblem: Three Houses",
-      "reports": [
-        {
-          "gpu": "Mali-G720 MC7",
-          "soc": "Dimensity 8400 Ultra",
-          "device": "POCO X7 Pro",
-          "status": "playable",
-          "fps": "30 FPS",
-          "driver": "System driver",
-          "note": "Stable 30 FPS in-game; longer initial load times.",
-          "note_es": "30 FPS estables en partida; tiempos de carga iniciales algo largos."
         }
       ]
     },
@@ -167,18 +222,33 @@
         }
       ]
     },
-    "0100F9F00C696000": {
-      "name": "Crash Team Racing Nitro-Fueled",
+    "010055D009F78000": {
+      "name": "Fire Emblem: Three Houses",
+      "reports": [
+        {
+          "gpu": "Mali-G720 MC7",
+          "soc": "Dimensity 8400 Ultra",
+          "device": "POCO X7 Pro",
+          "status": "playable",
+          "fps": "30 FPS",
+          "driver": "System driver",
+          "note": "Stable 30 FPS in-game; longer initial load times.",
+          "note_es": "30 FPS estables en partida; tiempos de carga iniciales algo largos."
+        }
+      ]
+    },
+    "010076F0049A2000": {
+      "name": "Bayonetta",
       "reports": [
         {
           "gpu": "Mali-G615 MC6",
-          "soc": "Dimensity 8350",
-          "device": "OnePlus Nord CE 5",
-          "status": "playable",
-          "fps": "Stable 60 FPS",
+          "soc": "Dimensity 8300",
+          "device": "POCO X6 Pro",
+          "status": "caveats",
+          "fps": "~56 FPS",
           "driver": "MaliSX2 0.7.0 (Valhall Fix)",
-          "note": "Stable 60 FPS (8 GB RAM). In v2.0.1, notifications or screen recording during gameplay can cause audio glitches and FPS drops — audio fix coming in v2.1.0.",
-          "note_es": "60 FPS estables (8 GB RAM). En v2.0.1, notificaciones o grabar pantalla durante la partida causan fallos de audio y bajones de FPS — el fix de audio llegará en v2.1.0."
+          "note": "Smooth 3D graphics (~56 FPS), but subtitles and item descriptions are horizontally clipped; System driver does not boot.",
+          "note_es": "Gráficos 3D fluidos (~56 FPS), pero subtítulos y descripciones aparecen cortados horizontalmente; con System no abre."
         }
       ]
     },
@@ -197,18 +267,18 @@
         }
       ]
     },
-    "010012101468C000": {
-      "name": "Metroid Prime Remastered",
+    "0100FF500E34A000": {
+      "name": "Xenoblade Chronicles: Definitive Edition",
       "reports": [
         {
-          "gpu": "Mali-G615 MC6",
-          "soc": "Dimensity 8350",
-          "device": "Pova 7 Ultra",
+          "gpu": "Mali-G610 MC6",
+          "soc": "Dimensity 8200",
+          "device": "Xiaomi 13T",
           "status": "caveats",
-          "fps": "60 FPS",
-          "driver": "System / MaliSX2",
-          "note": "World/model textures render black (missing transform_feedback & pool aliasing).",
-          "note_es": "Texturas del mundo/modelos en negro (faltan transform_feedback y pool aliasing)."
+          "fps": "17-29 FPS (PanVK)",
+          "driver": "PanVK / MaliSX2",
+          "note": "Characters are invisible on MaliSX2 (lacks transform_feedback); visible on PanVK at ~17-29 FPS.",
+          "note_es": "Personajes invisibles en MaliSX2 (falta transform_feedback); visibles en PanVK a ~17-29 FPS."
         }
       ]
     },
@@ -237,8 +307,23 @@
           "status": "issues",
           "fps": "4 FPS (v2.0.0)",
           "driver": "System driver",
-          "note": "Ran 27-30 FPS on v1.1.0; CPU texture re-upload bottleneck under investigation.",
-          "note_es": "Iba a 27-30 FPS en v1.1.0; cuello de botella en CPU con texturas bajo investigación."
+          "note": "Ran 27-30 FPS on v1.1.0; CPU texture band optimization (upload_bands_gw) included in v2.1.0 (awaiting user re-test).",
+          "note_es": "Iba a 27-30 FPS en v1.1.0; optimización de texturas (upload_bands_gw) incluida en v2.1.0 (pendiente de re-prueba)."
+        }
+      ]
+    },
+    "010035F022078000": {
+      "name": "DRAGON BALL: Sparking! ZERO",
+      "reports": [
+        {
+          "gpu": "Mali-G77",
+          "soc": "Dimensity 1200",
+          "device": "Xiaomi 11T",
+          "status": "issues",
+          "fps": "9-15 FPS (PanVK)",
+          "driver": "PanVK",
+          "note": "System driver only exposes Vulkan 1.1 (1.3 required); MaliSX2 shows black screen on Valhall G77; PanVK renders at 9-15 FPS.",
+          "note_es": "El driver System solo expone Vulkan 1.1 (requiere 1.3); MaliSX2 da pantalla negra en G77; PanVK rinde a 9-15 FPS."
         }
       ]
     },
