@@ -12,21 +12,27 @@ It builds on the Mali Vulkan optimization stack, TBDR tuning, and console-orient
 
 ---
 
-## Key Features / Características principales (v2.0.0)
+## Key Features / Características principales (v2.1.0)
 
-* **Peanuts Native `0.2.0` Core Base (197 Games):**
-  * Built on top of **Peanuts Native 0.2.0** (`v0.2.0-1`) with upstream game fixes, shader/pipeline improvements, and 197 supported title profiles.
+* **Peanuts Native `0.2.0` Core Base (259 Games):**
+  * Built on top of **Peanuts Native 0.2.0** with upstream game fixes, shader/pipeline improvements, and 259 supported title profiles.
+* **Built-in ZeroFG & LSFG Frame Generation:**
+  * Integrated **ZeroFG** (`Apache-2.0`, `Fixed 2x` / `Adaptive`) alongside LSFG in Graphics settings with lightweight Mali synchronization barriers (`zfg_barrier`).
 * **ARM Mali / Immortalis Vulkan Optimization Stack:**
   * AHardwareBuffer dmabuf guest memory aliasing (`VK_EXT_map_memory_placed` fallback) with tuned memory budgets and 6–8 GB **Anti-OOM Guard** (`DM_MEM_FILEBACK`).
   * CPU & GPU compute BC1–BC7 texture decoding + `BC1/2/3/7 → ASTC 4×4` transcoding (`DM_VK_ASTC_UNORM8`).
   * TBDR render-pass optimizations (`DM_VK_MALI_LOAD_DC=1`, scoped pass barriers, `vka_ub_defer`, 4-way set-associative texture view memo, off-prime background shader compilation) + **Thermal Guard** (`DM_VK_THERMAL_BG_C=72`).
   * Hardware errata guards for Mali-G615/G715 (`DM_VK_MALI_NO_AFBC`, `DM_VK_MALI_KEEP_RTVIEW`, Arm Erratum 3786926).
-  * Title-specific Mali fixes integrated: **Tears of the Kingdom** BC texture/water/torch rendering fix (`vka_tex.c`), **Crash Team Racing Nitro-Fueled** audio clock fix (`PN_AUDIO_FOLLOW=0`), and MediaTek thread-name sanitization (`plat_android.c`) fixing touch crashes in **Super Mario Odyssey**.
-* **SoC Auto-Optimization & Remote Profiles (`Auto-optimización por SoC`):**
+  * Title-specific Mali fixes integrated:
+    * **Metroid Prime Remastered** (`010012101468C000`): `vs-to-cs` vertex-store emulation, 3D *Z-slabs* deswizzle, CPU `BC6H` decode, and automatic `MaliSX2` profile.
+    * **Crash Team Racing Nitro-Fueled** (`0100F9F00C696000`): audio thread priority boost (`nice -16`) + audio clock fix (`PN_AUDIO_FOLLOW=0`) eliminating race dropouts.
+    * **Trails in the Sky 1st Chapter** (`01002C9022770000`): `upload_bands_gw()` band-overlap texture upload optimization to avoid heavy 21 MB/frame CPU stalls.
+    * **Tears of the Kingdom** (`0100F2C0115B6000`), **Breath of the Wild** (`01007EF00011E000`), **Echoes of Wisdom** (`01008CF01BAAC000`), and **Super Mario Odyssey** (`0100000000010000` MediaTek touch crash fix).
+* **SoC Auto-Optimization & Bundled MaliSX2 `Valhall Fix v4`:**
   * Automatically detects the SoC/GPU tier (High-End, Mid-Range, Entry Mali) and fetches remote per-title tuning updates from `mali_profiles.json` while always letting manual settings and `env.txt` win.
-  * For **Breath of the Wild** (`01007EF00011E000`), **Tears of the Kingdom** (`0100F2C0115B6000`), and **Super Mario Odyssey** (`0100000000010000`) on compatible Mali Valhall/5th-Gen GPUs (G310–G720), bundles and activates **MaliSX2 0.7.0 (Valhall Fix)** by default (unless you pick another driver in Settings or `env.txt`), with separate shader/pipeline caches per driver.
-* **Valhall Forge UI, Compact HUD & Diagnostics:**
-  * Deep Obsidian + Amber Gold + Glacial Ice dark/light themes (**Valhall Forge** & **Valhall Frost**), full **Spanish / English** localization, and clean Valhall branding throughout.
+  * Bundles **MaliSX2 0.7.0 (Valhall Fix v4)** with UK 1.18 `MEM_ALLOC` fallback (Dimensity 8000/8100 / Mali-G610), pre-extracted automatically on app launch / *GPU driver* on compatible Mali Valhall & 5th-Gen GPUs (`G310–G720`), and auto-enabled for **BOTW**, **TOTK**, **Super Mario Odyssey**, **Echoes of Wisdom**, and **Metroid Prime Remastered**.
+* **Valhall Forge UI, Compact HUD & Compatibility UX:**
+  * Deep Obsidian + Amber Gold + Glacial Ice dark/light themes (**Valhall Forge** & **Valhall Frost**), full **Spanish / English** localization, readable option list dialogs, and clearer Vulkan 1.1 / legacy Mali (`G77`/`G78`) guidance.
   * Customizable compact in-game **HUD Overlay** (**Barra**, **Mini**, **Tarjeta**, **Clásico**) with selectable metrics, position, and size presets.
   * **1-Click Mali Diagnostics** report sharing + built-in **GPU Driver Manager** (`DriverFetch`).
 * **Experimental Tester Channel:**
@@ -37,6 +43,7 @@ It builds on the Mali Vulkan optimization stack, TBDR tuning, and console-orient
 ## Support & Community / Comunidad y Apoyo
 
 * **Repository & Releases:** https://github.com/NeeKinG-bot/valhall-native
+* **Mali Compatibility Explorer:** https://neeking-bot.github.io/valhall-native/ ([COMPATIBILITY.md](COMPATIBILITY.md))
 * **Telegram Community:** https://t.me/+8hu4DaOdrIw5NDJh
 * **Bug Reports & Logs:** https://github.com/NeeKinG-bot/valhall-native/issues
 * **Voluntary Support (100% Free Forever, Zero Paywalls):** https://ko-fi.com/neeking
@@ -48,6 +55,7 @@ It builds on the Mali Vulkan optimization stack, TBDR tuning, and console-orient
 Valhall Native is released under **GPL-3.0**.
 
 * **Valhall Native (Mali Fork):** Maintained by **NeeKinG**
-* **Bundled Mali GPU Driver (Temporary Integration for BOTW, TOTK & Super Mario Odyssey):** **MaliSX2 0.7.0 (Valhall Fix)** (`Copyright (c) 2026 ARMSX2 and bmdhacks`, **MIT License**, https://github.com/bmdhacks/malisx2) built with **Mesa** (`MIT`), patched for Valhall Native (classic Mesa Valhall compiler default + cross-subqueue barrier fix).
-* **Upstream Lineage:** Fork of **Peanuts Native** (`igawa6`, GPL-3.0) and **Banana Native** (`moceure`, GPL-3.0), based on **nxnative** (`seedds`, MIT). Frame generation components from **Eden** / `lsfg-vk` (`GPL-3.0-or-later`).
+* **Bundled Mali GPU Driver:** **MaliSX2 0.7.0 (Valhall Fix v4)** (`Copyright (c) 2026 ARMSX2 and bmdhacks`, **MIT License**, https://github.com/bmdhacks/malisx2) built with **Mesa** (`MIT`), patched for Valhall Native (classic Mesa Valhall compiler default, cross-subqueue barrier fix, AFBC+CRC/multi-mip fixes, and UK 1.18 `MEM_ALLOC` fallback — special thanks to **DaviD Benner** for log diagnosis and fallback proposal).
+* **Frame Generation:** **ZeroFG** (`Apache-2.0`) and `lsfg-vk` / **Eden** components (`GPL-3.0-or-later`).
+* **Upstream Lineage:** Fork of **Peanuts Native** (`igawa6`, GPL-3.0) and **Banana Native** (`moceure`, GPL-3.0), based on **nxnative** (`seedds`, MIT).
 * See [UPSTREAM_README.md](UPSTREAM_README.md), [android/NOTICE.md](android/NOTICE.md), and [dm/third_party/README.md](dm/third_party/README.md) for full upstream documentation and third-party licenses.
