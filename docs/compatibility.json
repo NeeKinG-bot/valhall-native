@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "games": {
     "01007EF00011E000": {
       "name": "The Legend of Zelda: Breath of the Wild",
@@ -237,6 +237,21 @@
         }
       ]
     },
+    "010028600EBDA000": {
+      "name": "Super Mario 3D World + Bowser's Fury",
+      "reports": [
+        {
+          "gpu": "Mali-G720 MC7",
+          "soc": "Dimensity 8400 Ultra",
+          "device": "POCO X7 Pro",
+          "status": "playable",
+          "fps": "60 FPS",
+          "driver": "System",
+          "note": "Tested on v2.0.0 (Telegram): Stable 60 FPS on System driver. Minor shadow striping (shadow acne) on question/brick blocks depending on camera distance.",
+          "note_es": "Probado en v2.0.0 (Telegram): 60 FPS estables con driver System. Glitch menor de sombras rayadas (shadow acne) en bloques de interrogación/ladrillo según la distancia de cámara."
+        }
+      ]
+    },
     "010076F0049A2000": {
       "name": "Bayonetta",
       "reports": [
@@ -339,6 +354,36 @@
           "driver": "System / MaliSX2",
           "note": "System driver crashes (SIGSEGV); investigating G925 log on v2.0.1.",
           "note_es": "El driver de sistema crashea (SIGSEGV); investigando log en G925 con v2.0.1."
+        }
+      ]
+    },
+    "01008F6008C5E000": {
+      "name": "Pokémon Violet",
+      "reports": [
+        {
+          "gpu": "Mali-G720 MC7",
+          "soc": "Dimensity 8400 Ultra",
+          "device": "POCO X7 Pro",
+          "status": "issues",
+          "fps": "N/A",
+          "driver": "System / MaliSX2 0.7.0",
+          "note": "Tested on v2.0.0 (Telegram): System shows characters as black silhouettes; MaliSX2 0.7.0 shows severe vertical stretched textures in character customization. Needs re-test on v2.1.0 + MaliSX2 v4.",
+          "note_es": "Probado en v2.0.0 (Telegram): con System los personajes salen como siluetas negras; con MaliSX2 0.7.0 hay texturas verticales muy distorsionadas al personalizar personaje. Pendiente reprobar en v2.1.0 + MaliSX2 v4."
+        }
+      ]
+    },
+    "01001F5010DFA000": {
+      "name": "Pokémon Legends: Arceus",
+      "reports": [
+        {
+          "gpu": "Mali-G720 MC7",
+          "soc": "Dimensity 8400 Ultra",
+          "device": "POCO X7 Pro",
+          "status": "issues",
+          "fps": "10-15 FPS",
+          "driver": "System / MaliSX2 0.7.0",
+          "note": "Tested on v2.0.0 (Telegram): ~10-15 FPS on System; player character invisible and graphical glitches on MaliSX2. Needs re-test on v2.1.0 + log.",
+          "note_es": "Probado en v2.0.0 (Telegram): ~10-15 FPS en System; con MaliSX2 el protagonista se vuelve invisible y hay glitches gráficos. Pendiente reprobar en v2.1.0 + log."
         }
       ]
     }
