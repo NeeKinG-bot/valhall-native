@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-14",
+  "updated": "2026-12-17",
   "games": {
     "01007EF00011E000": {
       "name": "The Legend of Zelda: Breath of the Wild",
@@ -204,6 +204,16 @@
           "driver": "MaliSX2 0.7.0 (Valhall Fix)",
           "note": "Set 30 FPS cap for steady pacing or 0.75x.",
           "note_es": "Usa límite de 30 FPS para fluidez estable o 0.75x."
+        },
+        {
+          "gpu": "Mali-G720 MC7",
+          "soc": "Dimensity 8400 Ultra",
+          "device": "POCO X7 Pro",
+          "status": "caveats",
+          "fps": "2-15",
+          "driver": "MaliSX2 0.7.0 (Valhall Fix)",
+          "note": "Low frame rate (2-15 FPS) in gameplay on Mali-G720 MC7 (community report #37).",
+          "note_es": "Tasa de cuadros baja (2-15 FPS) en juego sobre Mali-G720 MC7 (reporte #37)."
         }
       ]
     },
@@ -249,6 +259,16 @@
           "driver": "System",
           "note": "Tested on v2.0.0 (Telegram): Stable 60 FPS on System driver. Minor shadow striping (shadow acne) on question/brick blocks depending on camera distance.",
           "note_es": "Probado en v2.0.0 (Telegram): 60 FPS estables con driver System. Glitch menor de sombras rayadas (shadow acne) en bloques de interrogación/ladrillo según la distancia de cámara."
+        },
+        {
+          "gpu": "Immortalis-G925 MC12",
+          "soc": "Dimensity 9400",
+          "device": "Xiaomi 15T Pro",
+          "status": "playable",
+          "fps": "60",
+          "driver": "System driver",
+          "note": "Solid 60 FPS on stock System driver with low power draw (~3.1-3.9 W docked; community report #26).",
+          "note_es": "60 FPS estables con el driver de sistema y bajo consumo (~3.1-3.9 W en modo dock; reporte #26)."
         }
       ]
     },
@@ -264,6 +284,21 @@
           "driver": "MaliSX2 0.7.0 (Valhall Fix v4)",
           "note": "Tested on v2.1.0 (Telegram): Runs exceptionally well at 50-60 FPS with MaliSX2 Fix v4 (smoother from second launch once shaders warm up; alternative drivers had texture issues).",
           "note_es": "Probado en v2.1.0 (Telegram): Va muy bien a 50-60 FPS con MaliSX2 Fix v4 (más fluido desde el segundo arranque con shaders en caché; otros drivers daban fallos de texturas)."
+        }
+      ]
+    },
+    "0100D9F01D474000": {
+      "name": "Rhythm Heaven Groove",
+      "reports": [
+        {
+          "gpu": "Mali-G57",
+          "soc": "Unisoc T820",
+          "device": "Anbernic RG556",
+          "status": "playable",
+          "fps": "60",
+          "driver": "MaliSX2 0.7.0 (Valhall Fix)",
+          "note": "Runs at 60 FPS with MaliSX2 Valhall Fix (community report #32).",
+          "note_es": "Corre a 60 FPS con MaliSX2 Valhall Fix (reporte de la comunidad #32)."
         }
       ]
     },
