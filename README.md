@@ -12,28 +12,29 @@ It builds on the Mali Vulkan optimization stack, TBDR tuning, and console-orient
 
 ---
 
-## Key Features / Características principales (v2.1.0)
+## Key Features / Características principales (v2.2.0)
 
-* **Peanuts Native `0.2.0` Core Base (259 Games):**
-  * Built on top of **Peanuts Native 0.2.0** with upstream game fixes, shader/pipeline improvements, and 259 supported title profiles.
+* **Peanuts Native `0.2.2.1` Core Base (282 Profiles):**
+  * Rebased onto **Peanuts Native 0.2.2.1**, bringing upstream fixes for MediaTek touch crashes (`#2803` in Super Mario Odyssey), SSBU local wireless discovery, *Minecraft Dungeons II* GPU hangs, and cleaner profile/importer handling.
 * **Built-in ZeroFG & LSFG Frame Generation:**
-  * Integrated **ZeroFG** (`Apache-2.0`, `Fixed 2x` / `Adaptive`) alongside LSFG in Graphics settings with lightweight Mali synchronization barriers (`zfg_barrier`).
+  * Integrated **ZeroFG** (`Apache-2.0`, `Fixed 2x` / `Adaptive`) alongside LSFG in Graphics settings with lightweight Mali synchronization barriers (`zfg_barrier`) and proper `env_switches.tsv` registration.
 * **ARM Mali / Immortalis Vulkan Optimization Stack:**
   * AHardwareBuffer dmabuf guest memory aliasing (`VK_EXT_map_memory_placed` fallback) with tuned memory budgets and 6–8 GB **Anti-OOM Guard** (`DM_MEM_FILEBACK`).
-  * CPU & GPU compute BC1–BC7 texture decoding + `BC1/2/3/7 → ASTC 4×4` transcoding (`DM_VK_ASTC_UNORM8`).
+  * GPU compute `BC1–BC3 → ASTC` transcoding (`vka_bc_copy_b2t_gpu`) + multi-threaded CPU BC decode (`vka_bc_decode_linear_mt`) in `copy_bt()`.
   * TBDR render-pass optimizations (`DM_VK_MALI_LOAD_DC=1`, scoped pass barriers, `vka_ub_defer`, 4-way set-associative texture view memo, off-prime background shader compilation) + **Thermal Guard** (`DM_VK_THERMAL_BG_C=72`).
-  * Hardware errata guards for Mali-G615/G715 (`DM_VK_MALI_NO_AFBC`, `DM_VK_MALI_KEEP_RTVIEW`, Arm Erratum 3786926).
+  * Hardware errata guards for Mali-G615/G715 (`DM_VK_MALI_NO_AFBC`, `DM_VK_MALI_KEEP_RTVIEW`, Arm Erratum 3786926) and clear driver guidance when `MaliSX2` detects unsupported `Immortalis-G925` / `Mali-G725` GPUs (`System` / `PanVK`).
   * Title-specific Mali fixes integrated:
     * **Metroid Prime Remastered** (`010012101468C000`): `vs-to-cs` vertex-store emulation, 3D *Z-slabs* deswizzle, CPU `BC6H` decode, and automatic `MaliSX2` profile.
     * **Crash Team Racing Nitro-Fueled** (`0100F9F00C696000`): audio thread priority boost (`nice -16`) + audio clock fix (`PN_AUDIO_FOLLOW=0`) eliminating race dropouts.
     * **Trails in the Sky 1st Chapter** (`01002C9022770000`): `upload_bands_gw()` band-overlap texture upload optimization to avoid heavy 21 MB/frame CPU stalls.
-    * **Tears of the Kingdom** (`0100F2C0115B6000`), **Breath of the Wild** (`01007EF00011E000`), **Echoes of Wisdom** (`01008CF01BAAC000`), and **Super Mario Odyssey** (`0100000000010000` MediaTek touch crash fix).
+    * **Tears of the Kingdom** (`0100F2C0115B6000`), **Breath of the Wild** (`01007EF00011E000`), **Echoes of Wisdom** (`01008CF01BAAC000`), and **Super Mario Odyssey** (`0100000000010000`).
 * **SoC Auto-Optimization & Bundled MaliSX2 `Valhall Fix v4`:**
   * Automatically detects the SoC/GPU tier (High-End, Mid-Range, Entry Mali) and fetches remote per-title tuning updates from `mali_profiles.json` while always letting manual settings and `env.txt` win.
   * Bundles **MaliSX2 0.7.0 (Valhall Fix v4)** with UK 1.18 `MEM_ALLOC` fallback (Dimensity 8000/8100 / Mali-G610), pre-extracted automatically on app launch / *GPU driver* on compatible Mali Valhall & 5th-Gen GPUs (`G310–G720`), and auto-enabled for **BOTW**, **TOTK**, **Super Mario Odyssey**, **Echoes of Wisdom**, and **Metroid Prime Remastered**.
-* **Valhall Forge UI, Compact HUD & Compatibility UX:**
-  * Deep Obsidian + Amber Gold + Glacial Ice dark/light themes (**Valhall Forge** & **Valhall Frost**), full **Spanish / English** localization, readable option list dialogs, and clearer Vulkan 1.1 / legacy Mali (`G77`/`G78`) guidance.
-  * Customizable compact in-game **HUD Overlay** (**Barra**, **Mini**, **Tarjeta**, **Clásico**) with selectable metrics, position, and size presets.
+* **Valhall Forge UI, In-App Compatibility & Movable HUD:**
+  * Deep Obsidian + Amber Gold + Glacial Ice dark/light themes (**Valhall Forge** & **Valhall Frost**), distinct forged Home header buttons, hardware summary pill (`SoC · GPU · Vulkan · Active Driver`), clean bottom controller key hints (`A`, `Y`, `X Settings`), and direct access to the Valhall Compatibility Portal.
+  * **In-App Compatibility Card (`CompatDb`):** 24h cached compatibility lookup on every game page showing status, FPS, recommended driver, one-tap **Apply recommended setting**, and portal link.
+  * **Movable HUD Overlay:** Hold the in-game HUD for **0.5 s** to drag it freely without accidental taps, saved per preference with a Reset button in HUD settings (`Bar`, `Mini`, `Card`, `Classic`).
   * **1-Click Mali Diagnostics** report sharing + built-in **GPU Driver Manager** (`DriverFetch`).
 * **Experimental Tester Channel:**
   * Opt-in `-expN` pre-release channel (`docs/EXPERIMENTAL_RELEASES.md`) for targeted community testing before general release.
