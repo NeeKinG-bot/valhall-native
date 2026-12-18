@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "games": {
     "01007EF00011E000": {
       "name": "The Legend of Zelda: Breath of the Wild",
@@ -14,6 +14,26 @@
           "driver": "MaliSX2 0.7.0 (Valhall Fix)",
           "note": "Stable 30 FPS at 720p handheld (DM_OPMODE=0); reaches ~60 FPS with ZeroFG 2x in v2.1.0 (pair with Bilinear for lower thermals).",
           "note_es": "Estable a 30 FPS a 720p portátil (DM_OPMODE=0); alcanza ~60 FPS con ZeroFG 2x en v2.1.0 (usa Bilinear para menos calor)."
+        },
+        {
+          "gpu": "Mali-G615 MC6",
+          "soc": "Dimensity 8300 Ultra",
+          "device": "POCO X6 Pro",
+          "status": "playable",
+          "fps": "20 FPS (40 FPS ZeroFG)",
+          "driver": "MaliSX2 0.7.0 (Valhall Fix v4, auto)",
+          "note": "Runs around 20 FPS native and reaches 40 FPS with ZeroFG with low perceived latency on 12 GB RAM (Telegram report by AzUcA).",
+          "note_es": "Corre a unos 20 FPS nativos y llega a 40 FPS con ZeroFG sin apenas latencia perceptible en 12 GB de RAM (reporte Telegram de AzUcA)."
+        },
+        {
+          "gpu": "Mali-G720 MC8",
+          "soc": "Dimensity 8500",
+          "device": "POCO X8 Pro",
+          "status": "playable",
+          "fps": "20 → 40 FPS (ZeroFG)",
+          "driver": "MaliSX2 0.7.0 (Valhall Fix v4)",
+          "note": "1x 720p SGSR, 8 GB RAM, 30°C; reaches 40 FPS with Frame Generation (Telegram report by 戦 S D 么 V I T T).",
+          "note_es": "1x 720p SGSR, 8 GB RAM, 30 °C; alcanza 40 FPS con Frame Generation (reporte Telegram de 戦 S D 么 V I T T)."
         }
       ]
     },
@@ -124,6 +144,16 @@
           "driver": "MaliSX2 0.7.0 (Valhall Fix v4, auto)",
           "note": "Black textures fixed in v2.1.0 (was broken on v2.0.x).",
           "note_es": "Texturas negras corregidas en v2.1.0 (fallaba en v2.0.x)."
+        },
+        {
+          "gpu": "Mali-G615 MC6",
+          "soc": "Dimensity 8300 Ultra",
+          "device": "POCO X6 Pro",
+          "status": "playable",
+          "fps": "40-60 FPS",
+          "driver": "MaliSX2 0.7.0 (Valhall Fix v4, auto)",
+          "note": "Very playable at 40-60 FPS on 12 GB RAM (Telegram report by AzUcA).",
+          "note_es": "Muy jugable a 40-60 FPS en 12 GB de RAM (reporte Telegram de AzUcA)."
         }
       ]
     },
@@ -269,6 +299,16 @@
           "driver": "System driver",
           "note": "Solid 60 FPS on stock System driver with low power draw (~3.1-3.9 W docked; community report #26).",
           "note_es": "60 FPS estables con el driver de sistema y bajo consumo (~3.1-3.9 W en modo dock; reporte #26)."
+        },
+        {
+          "gpu": "Mali-G720 MC8",
+          "soc": "Dimensity 8500",
+          "device": "POCO X8 Pro",
+          "status": "playable",
+          "fps": "60 FPS",
+          "driver": "MaliSX2 0.7.0 (Valhall Fix v4)",
+          "note": "Locked 60 FPS at 1x 720p SGSR on 8 GB RAM, 37°C (Telegram report by 戦 S D 么 V I T T).",
+          "note_es": "60 FPS estables a 1x 720p SGSR en 8 GB RAM, 37 °C (reporte Telegram de 戦 S D 么 V I T T)."
         }
       ]
     },
@@ -306,6 +346,16 @@
       "name": "Bayonetta",
       "reports": [
         {
+          "gpu": "Mali-G720 MC8",
+          "soc": "Dimensity 8500",
+          "device": "POCO X8 Pro",
+          "status": "playable",
+          "fps": "60 FPS",
+          "driver": "PanVK faux123 universal v2.0.0",
+          "note": "60 FPS at 1x 1080p SGSR on 8 GB RAM, 33°C; PanVK fixes the cut text/subtitles bug seen on MaliSX2 (Telegram report by 戦 S D 么 V I T T).",
+          "note_es": "60 FPS a 1x 1080p SGSR en 8 GB RAM, 33 °C; PanVK soluciona el fallo de textos y subtítulos cortados visto en MaliSX2 (reporte Telegram de 戦 S D 么 V I T T)."
+        },
+        {
           "gpu": "Mali-G615 MC6",
           "soc": "Dimensity 8300",
           "device": "POCO X6 Pro",
@@ -314,6 +364,116 @@
           "driver": "MaliSX2 0.7.0 (Valhall Fix)",
           "note": "Smooth 3D graphics (~56 FPS), but subtitles and item descriptions are horizontally clipped; System driver does not boot.",
           "note_es": "Gráficos 3D fluidos (~56 FPS), pero subtítulos y descripciones aparecen cortados horizontalmente; con System no abre."
+        }
+      ]
+    },
+    "010035F022078000": {
+      "name": "DRAGON BALL: Sparking! ZERO",
+      "reports": [
+        {
+          "gpu": "Mali-G720 MC8",
+          "soc": "Dimensity 8500",
+          "device": "POCO X8 Pro",
+          "status": "playable",
+          "fps": "30 FPS",
+          "driver": "MaliSX2 0.7.1 (11f03ca291)",
+          "note": "1x 720p SGSR, 8 GB RAM, 30°C; playable at 30 FPS in battle (Telegram report by 戦 S D 么 V I T T).",
+          "note_es": "1x 720p SGSR, 8 GB RAM, 30 °C; jugable a 30 FPS en combate (reporte Telegram de 戦 S D 么 V I T T)."
+        },
+        {
+          "gpu": "Mali-G77",
+          "soc": "Dimensity 1200",
+          "device": "Xiaomi 11T",
+          "status": "issues",
+          "fps": "9-15 FPS (PanVK)",
+          "driver": "PanVK",
+          "note": "System driver only exposes Vulkan 1.1 (1.3 required); MaliSX2 shows black screen on Valhall G77; PanVK renders at 9-15 FPS.",
+          "note_es": "El driver System solo expone Vulkan 1.1 (requiere 1.3); MaliSX2 da pantalla negra en G77; PanVK rinde a 9-15 FPS."
+        }
+      ]
+    },
+    "01008C2019598000": {
+      "name": "Bluey: The Videogame",
+      "reports": [
+        {
+          "gpu": "Mali-G615 MC6",
+          "soc": "Dimensity 8300 Ultra",
+          "device": "POCO X6 Pro",
+          "status": "playable",
+          "fps": "30 FPS",
+          "driver": "System / MaliSX2 (default)",
+          "note": "Runs steadily at 30 FPS on 12 GB RAM (Telegram report by AzUcA).",
+          "note_es": "Corre estable a 30 FPS en 12 GB de RAM (reporte Telegram de AzUcA)."
+        }
+      ]
+    },
+    "010015100B514000": {
+      "name": "Super Mario Bros. Wonder",
+      "reports": [
+        {
+          "gpu": "Mali-G720 MC8",
+          "soc": "Dimensity 8500",
+          "device": "POCO X8 Pro",
+          "status": "playable",
+          "fps": "30 → 60 FPS (ZeroFG)",
+          "driver": "MaliSX2 0.7.0 (Valhall Fix v4)",
+          "note": "1x 1080p SGSR, 8 GB RAM, 36°C; smooth 30 → 60 FPS with Frame Generation (Telegram report by 戦 S D 么 V I T T).",
+          "note_es": "1x 1080p SGSR, 8 GB RAM, 36 °C; fluido a 30 → 60 FPS con Frame Generation (reporte Telegram de 戦 S D 么 V I T T)."
+        },
+        {
+          "gpu": "Mali-G77 MC9",
+          "soc": "Dimensity 1100",
+          "device": "POCO X3 GT",
+          "status": "caveats",
+          "fps": "~22 avg (30 → 60 FPS FG)",
+          "driver": "PanVK faux123 v2.1.0",
+          "note": "1x 720p SGSR, 8 GB RAM, 36°C; unstable (~22 FPS average with stutters during shader compilation; Telegram report by M Mh).",
+          "note_es": "1x 720p SGSR, 8 GB RAM, 36 °C; inestable (~22 FPS de media con tirones al compilar shaders; reporte Telegram de M Mh)."
+        }
+      ]
+    },
+    "0100633007D48000": {
+      "name": "Hollow Knight",
+      "reports": [
+        {
+          "gpu": "Mali-G720 MC8",
+          "soc": "Dimensity 8500",
+          "device": "POCO X8 Pro",
+          "status": "playable",
+          "fps": "120 FPS",
+          "driver": "MaliSX2 0.7.1 (11f03ca291)",
+          "note": "120 FPS at 1.25x 1080p SGSR on 8 GB RAM, 36°C (Telegram report by 戦 S D 么 V I T T).",
+          "note_es": "120 FPS a 1.25x 1080p SGSR en 8 GB RAM, 36 °C (reporte Telegram de 戦 S D 么 V I T T)."
+        }
+      ]
+    },
+    "010051C0134F8000": {
+      "name": "DRAGON BALL Z: KAKAROT + A NEW POWER AWAKENS SET",
+      "reports": [
+        {
+          "gpu": "Mali-G720 MC8",
+          "soc": "Dimensity 8500",
+          "device": "POCO X8 Pro",
+          "status": "playable",
+          "fps": "30 → 40-60 FPS (ZeroFG)",
+          "driver": "MaliSX2 0.7.1 (11f03ca291)",
+          "note": "1x 720p SGSR, 8 GB RAM, 38°C; runs at 30 FPS native and 40-60 FPS with Frame Generation (Telegram report by 戦 S D 么 V I T T).",
+          "note_es": "1x 720p SGSR, 8 GB RAM, 38 °C; corre a 30 FPS nativos y 40-60 FPS con Frame Generation (reporte Telegram de 戦 S D 么 V I T T)."
+        }
+      ]
+    },
+    "010013C00E930000": {
+      "name": "Hollow Knight: Silksong",
+      "reports": [
+        {
+          "gpu": "Mali-G720 MC8",
+          "soc": "Dimensity 8500",
+          "device": "POCO X8 Pro",
+          "status": "playable",
+          "fps": "120 FPS",
+          "driver": "MaliSX2 0.7.2 (1a8e3cbe73)",
+          "note": "120 FPS at 1.25x 1080p SGSR on 8 GB RAM, 43°C right after shader compilation (Telegram report by 戦 S D 么 V I T T).",
+          "note_es": "120 FPS a 1.25x 1080p SGSR en 8 GB RAM, 43 °C justo tras terminar de compilar shaders (reporte Telegram de 戦 S D 么 V I T T)."
         }
       ]
     },
@@ -377,21 +537,6 @@
         }
       ]
     },
-    "010035F022078000": {
-      "name": "DRAGON BALL: Sparking! ZERO",
-      "reports": [
-        {
-          "gpu": "Mali-G77",
-          "soc": "Dimensity 1200",
-          "device": "Xiaomi 11T",
-          "status": "issues",
-          "fps": "9-15 FPS (PanVK)",
-          "driver": "PanVK",
-          "note": "System driver only exposes Vulkan 1.1 (1.3 required); MaliSX2 shows black screen on Valhall G77; PanVK renders at 9-15 FPS.",
-          "note_es": "El driver System solo expone Vulkan 1.1 (requiere 1.3); MaliSX2 da pantalla negra en G77; PanVK rinde a 9-15 FPS."
-        }
-      ]
-    },
     "010062E01FE0C000": {
       "name": "Digimon Story: Time Stranger",
       "reports": [
@@ -449,6 +594,21 @@
           "driver": "MaliSX2 0.7.0 (Valhall Fix v4)",
           "note": "Tested on v2.1.0 (Telegram): Unplayable gameplay at 10-25 FPS with glitched in-game text on 8 GB RAM; cutscenes run at 30 FPS.",
           "note_es": "Probado en v2.1.0 (Telegram): Injugable en gameplay a 10-25 FPS con texto in-game con glitches (8 GB RAM); las cinemáticas corren a 30 FPS."
+        }
+      ]
+    },
+    "0100C8E01DD16000": {
+      "name": "Europa",
+      "reports": [
+        {
+          "gpu": "Mali-G615 MC6",
+          "soc": "Dimensity 8300 Ultra",
+          "device": "POCO X6 Pro",
+          "status": "issues",
+          "fps": "15-30 FPS",
+          "driver": "System / MaliSX2 (default)",
+          "note": "Very unstable frame rate (15-30 FPS) on 12 GB RAM; not recommended yet (Telegram report by AzUcA).",
+          "note_es": "Rendimiento muy inestable (15-30 FPS) en 12 GB de RAM; no recomendable por ahora (reporte Telegram de AzUcA)."
         }
       ]
     }
