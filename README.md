@@ -57,7 +57,7 @@ Valhall Native is released under **GPL-3.0**.
 
 * **Valhall Native (Mali Fork):** Maintained by **NeeKinG**
 * **Bundled Mali GPU Driver:** **MaliSX2 0.7.0 (Valhall Fix v4)** (`Copyright (c) 2026 ARMSX2 and bmdhacks`, **MIT License**, https://github.com/bmdhacks/malisx2) built with **Mesa** (`MIT`), patched for Valhall Native (classic Mesa Valhall compiler default, cross-subqueue barrier fix, AFBC+CRC/multi-mip fixes, and UK 1.18 `MEM_ALLOC` fallback — special thanks to **DaviD Benner** for log diagnosis and fallback proposal).
-* **Optional Experimental Mali Driver:** **Valhall-PanVK v4.4.1 (Experimental)** (Mesa `27.0.0-devel` + **Kraid** shader compiler + stock Arm `kbase`, PGO-tuned with Phase 1 stability audit fixes and safe full L2/LSC cache flush) — [Download `valhall-panvk-v4.4.1`](https://github.com/NeeKinG-bot/valhall-native/releases/tag/valhall-panvk-v4.4.1).
+* **Optional Experimental Mali Driver:** **Valhall-PanVK v4.5 (Experimental)** (Mesa `27.0.0-devel` + **Kraid** shader compiler + stock Arm `kbase`, PGO-tuned with Phase 1 stability audit fixes and safe full L2/LSC cache flush) — [Download `valhall-panvk-v4.5`](https://github.com/NeeKinG-bot/valhall-native/releases/tag/valhall-panvk-v4.5).
 * **Frame Generation:** **ZeroFG** (`Apache-2.0`) and `lsfg-vk` / **Eden** components (`GPL-3.0-or-later`).
 * **Upstream Lineage:** Fork of **Peanuts Native** (`igawa6`, GPL-3.0) and **Banana Native** (`moceure`, GPL-3.0), based on **nxnative** (`seedds`, MIT).
 * See [UPSTREAM_README.md](UPSTREAM_README.md), [android/NOTICE.md](android/NOTICE.md), and [dm/third_party/README.md](dm/third_party/README.md) for full upstream documentation and third-party licenses.
