@@ -12,7 +12,13 @@ It builds on the Mali Vulkan optimization stack, TBDR tuning, and console-orient
 
 ---
 
-## Key Features / Características principales (v2.2.0)
+## Key Features / Características principales (v2.3.0)
+
+* **New *Valhall Deck* Global UI Identity:**
+  * Redesigned runic spearhead icon, cinematic Home with live background and **automatic 16:9 gameplay banner capture**, unified glassmorphic pill controls, sliding focus indicator, circular top actions, Dock/ribbon HUD, in-game side panel, global dialog/overlay contrast fix, and full Spanish translation pass.
+* **Stability & Thermal Improvements (`v2.3.0`):**
+  * **Fixed *Dragon Quest XI S* (`01006C300E9F0000`) `PSO CommandMemory OOM Event`:** moved `prog_snap_t` snapshots to a deduplicated host slab so `OP_BIND_PROGRAM` stays `24 B` in guest command memory (preserving the *Assassin's Creed Brotherhood* fix; thanks to **DaviD Benner**).
+  * **Mali High Thermal/Power Tuning (`DM_VK_ADPF_CAP_PCT=62`):** tuned 30 FPS ADPF target from `50%` to `62%` (`~20.7 ms`), reducing sustained 90 °C CPU spikes while keeping steady 30 FPS.
 
 * **Peanuts Native `0.2.2.1` Core Base (282 Profiles):**
   * Rebased onto **Peanuts Native 0.2.2.1**, bringing upstream fixes for MediaTek touch crashes (`#2803` in Super Mario Odyssey), SSBU local wireless discovery, *Minecraft Dungeons II* GPU hangs, and cleaner profile/importer handling.
@@ -31,8 +37,8 @@ It builds on the Mali Vulkan optimization stack, TBDR tuning, and console-orient
 * **SoC Auto-Optimization & Bundled MaliSX2 `Valhall Fix v4`:**
   * Automatically detects the SoC/GPU tier (High-End, Mid-Range, Entry Mali) and fetches remote per-title tuning updates from `mali_profiles.json` while always letting manual settings and `env.txt` win.
   * Bundles **MaliSX2 0.7.0 (Valhall Fix v4)** with UK 1.18 `MEM_ALLOC` fallback (Dimensity 8000/8100 / Mali-G610), pre-extracted automatically on app launch / *GPU driver* on compatible Mali Valhall & 5th-Gen GPUs (`G310–G720`), and auto-enabled for **BOTW**, **TOTK**, **Super Mario Odyssey**, **Echoes of Wisdom**, and **Metroid Prime Remastered**.
-* **Valhall Forge UI, In-App Compatibility & Movable HUD:**
-  * Deep Obsidian + Amber Gold + Glacial Ice dark/light themes (**Valhall Forge** & **Valhall Frost**), distinct forged Home header buttons, hardware summary pill (`SoC · GPU · Vulkan · Active Driver`), clean bottom controller key hints (`A`, `Y`, `X Settings`), and direct access to the Valhall Compatibility Portal.
+* **In-App Compatibility, Hardware Pill & Movable HUD:**
+  * Hardware summary pill (`SoC · GPU · Vulkan · Active Driver`), clean bottom controller key hints (`A`, `Y`, `X Settings`), and direct access to the Valhall Compatibility Portal (with **Valhall Deck** layout unified across all screens, plus **Valhall Forge** / **Valhall Frost** color palettes).
   * **In-App Compatibility Card (`CompatDb`):** 24h cached compatibility lookup on every game page showing status, FPS, recommended driver, one-tap **Apply recommended setting**, and portal link.
   * **Movable HUD Overlay:** Hold the in-game HUD for **0.5 s** to drag it freely without accidental taps, saved per preference with a Reset button in HUD settings (`Bar`, `Mini`, `Card`, `Classic`).
   * **1-Click Mali Diagnostics** report sharing + built-in **GPU Driver Manager** (`DriverFetch`).
