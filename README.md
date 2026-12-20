@@ -12,9 +12,13 @@ It builds on the Mali Vulkan optimization stack, TBDR tuning, and console-orient
 
 ---
 
-## Key Features / Características principales (v2.3.0)
+## Key Features / Características principales (v2.3.1)
 
-* **New *Valhall Deck* Global UI Identity:**
+* **Valhall-PanVK Dual-Mode Integration (`v2.3.1` + `valhall-panvk-v4.6`):**
+  * **Per-game *Valhall-PanVK mode* toggle** (*Compatible* by default / *Turbo* optional) shown under *Game settings › Performance* **only** when a `Valhall-PanVK` driver is selected.
+  * **Launch notice** reminding you whether the game started in *Compatible* or *Turbo* mode and where to switch it.
+  * **Smart crash advice** on the unexpected-stop dialog suggesting switching between *Turbo* and *Compatible* (or another GPU driver if it stopped in *Compatible*).
+* **New *Valhall Deck* Global UI Identity (`v2.3.0`):**
   * Redesigned runic spearhead icon, cinematic Home with live background and **automatic 16:9 gameplay banner capture**, unified glassmorphic pill controls, sliding focus indicator, circular top actions, Dock/ribbon HUD, in-game side panel, global dialog/overlay contrast fix, and full Spanish translation pass.
 * **Stability & Thermal Improvements (`v2.3.0`):**
   * **Fixed *Dragon Quest XI S* (`01006C300E9F0000`) `PSO CommandMemory OOM Event`:** moved `prog_snap_t` snapshots to a deduplicated host slab so `OP_BIND_PROGRAM` stays `24 B` in guest command memory (preserving the *Assassin's Creed Brotherhood* fix; thanks to **DaviD Benner**).
@@ -63,7 +67,7 @@ Valhall Native is released under **GPL-3.0**.
 
 * **Valhall Native (Mali Fork):** Maintained by **NeeKinG**
 * **Bundled Mali GPU Driver:** **MaliSX2 0.7.0 (Valhall Fix v4)** (`Copyright (c) 2026 ARMSX2 and bmdhacks`, **MIT License**, https://github.com/bmdhacks/malisx2) built with **Mesa** (`MIT`), patched for Valhall Native (classic Mesa Valhall compiler default, cross-subqueue barrier fix, AFBC+CRC/multi-mip fixes, and UK 1.18 `MEM_ALLOC` fallback — special thanks to **DaviD Benner** for log diagnosis and fallback proposal).
-* **Optional Experimental Mali Driver:** **Valhall-PanVK v4.5 (Experimental)** (Mesa `27.0.0-devel` + **Kraid** shader compiler + stock Arm `kbase`, PGO-tuned with Phase 1 stability audit fixes and safe full L2/LSC cache flush) — [Download `valhall-panvk-v4.5`](https://github.com/NeeKinG-bot/valhall-native/releases/tag/valhall-panvk-v4.5).
+* **Optional Experimental Mali Driver:** **Valhall-PanVK v4.6 (Experimental)** (Mesa `27.0.0-devel` + **Kraid** + stock Arm `kbase`, PGO+ThinLTO, **Compatible** safe mode by default with optional **Turbo** mode via `VALHALL_TURBO=1` or Valhall Native `v2.3.1+`, plus automatic safety guards on older Mali/kbase kernels) — [Download `valhall-panvk-v4.6`](https://github.com/NeeKinG-bot/valhall-native/releases/tag/valhall-panvk-v4.6).
 * **Frame Generation:** **ZeroFG** (`Apache-2.0`) and `lsfg-vk` / **Eden** components (`GPL-3.0-or-later`).
 * **Upstream Lineage:** Fork of **Peanuts Native** (`igawa6`, GPL-3.0) and **Banana Native** (`moceure`, GPL-3.0), based on **nxnative** (`seedds`, MIT).
 * See [UPSTREAM_README.md](UPSTREAM_README.md), [android/NOTICE.md](android/NOTICE.md), and [dm/third_party/README.md](dm/third_party/README.md) for full upstream documentation and third-party licenses.
