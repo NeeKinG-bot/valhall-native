@@ -12,7 +12,15 @@ It builds on the Mali Vulkan optimization stack, TBDR tuning, and console-orient
 
 ---
 
-## Key Features / Características principales (v2.3.1)
+## Key Features / Características principales (v2.4.0)
+
+* **Mali CPU, Frame Pacing & Memory Optimization Pack (`v2.4.0`):**
+  * **Vertex Input & Buffer Stamp Guard (`DM_VK_MALI_VIN_STAMP_GUARD`):** avoids redundant vertex attribute/stream/buffer rebuilds and re-emits only `vkCmdSetVertexInputEXT` on `vin_stale` (measured `VIN_SKIP` `71–77% → 88–89%` on RG557).
+  * **Encoder-Thread Descriptor Set Fusion (`DM_VK_MALI_ENC_DESC_SET`):** offloads non-push descriptor set allocation, update, and bind onto `vk-enc` to free replay-thread CPU time.
+  * **Proactive Cold-Texture Pruning (`DM_VK_MALI_MEM_PRUNE`):** gentle `2 ms/frame` background eviction of unused images (`>=600` frames) on Mali devices lacking `VK_EXT_memory_budget` (reserving `1.5 GiB` on 8 GB / `2.3 GiB` on 12+ GB).
+  * **Fast Texture Dirty Checks & 4-Way Edge Hash (`DM_VK_MALI_DIRTY_OPT`):** skips wasted `mprotect`/re-hash on already-dirty textures (`texture prepare 0.9 → 0.5 ms` in *BOTW* on RG557).
+  * **Stock ARM Mali Atomic Texel-Buffer Fix (`DM_VK_MALI_TBUF_ATOMIC_SSBO`):** rewrites eligible `R32ui` `STORAGE_TEXEL_BUFFER` atomics to `StorageBuffer` on ARM proprietary drivers to avoid 16-bit coordinate wrap (fixes dark `64×64` shadow boxes in titles like *Hogwarts Legacy*).
+  * Works automatically alongside **System**, **MaliSX2**, and **Valhall-PanVK** drivers (measured on RG557 *BOTW*: `GPU p50 22.3 → 20.05 ms` and `66°C / 7.7 W → 63°C / 6.6 W` with `Valhall-PanVK v4.6` Compatible; `GPU p50 20.6 → 18.6 ms` with System driver).
 
 * **Valhall-PanVK Dual-Mode Integration (`v2.3.1` + `valhall-panvk-v4.6`):**
   * **Per-game *Valhall-PanVK mode* toggle** (*Compatible* by default / *Turbo* optional) shown under *Game settings › Performance* **only** when a `Valhall-PanVK` driver is selected.
@@ -68,6 +76,7 @@ Valhall Native is released under **GPL-3.0**.
 * **Valhall Native (Mali Fork):** Maintained by **NeeKinG**
 * **Bundled Mali GPU Driver:** **MaliSX2 0.7.0 (Valhall Fix v4)** (`Copyright (c) 2026 ARMSX2 and bmdhacks`, **MIT License**, https://github.com/bmdhacks/malisx2) built with **Mesa** (`MIT`), patched for Valhall Native (classic Mesa Valhall compiler default, cross-subqueue barrier fix, AFBC+CRC/multi-mip fixes, and UK 1.18 `MEM_ALLOC` fallback — special thanks to **DaviD Benner** for log diagnosis and fallback proposal).
 * **Optional Experimental Mali Driver:** **Valhall-PanVK v4.6 (Experimental)** (Mesa `27.0.0-devel` + **Kraid** + stock Arm `kbase`, PGO+ThinLTO, **Compatible** safe mode by default with optional **Turbo** mode via `VALHALL_TURBO=1` or Valhall Native `v2.3.1+`, plus automatic safety guards on older Mali/kbase kernels) — [Download `valhall-panvk-v4.6`](https://github.com/NeeKinG-bot/valhall-native/releases/tag/valhall-panvk-v4.6).
+* **Mali Performance & Workaround Adaptations:** Selected CPU, dirty-tracking, proactive pruning, and stock-ARM texel-buffer optimizations adapted from **MaliPeanutGPT** (`Elphari97`, **GPL** — https://github.com/Elphari97/MaliPeanutGPT).
 * **Frame Generation:** **ZeroFG** (`Apache-2.0`) and `lsfg-vk` / **Eden** components (`GPL-3.0-or-later`).
 * **Upstream Lineage:** Fork of **Peanuts Native** (`igawa6`, GPL-3.0) and **Banana Native** (`moceure`, GPL-3.0), based on **nxnative** (`seedds`, MIT).
 * See [UPSTREAM_README.md](UPSTREAM_README.md), [android/NOTICE.md](android/NOTICE.md), and [dm/third_party/README.md](dm/third_party/README.md) for full upstream documentation and third-party licenses.
